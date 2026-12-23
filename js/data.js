@@ -43,7 +43,7 @@ var PRODUCTS = [
       {
         slug: 'pfmis', group: 'tai-chinh-cong', name: 'PFMIS Ecosystem', full: 'Hệ sinh thái số quản lý tài chính công PFMIS Ecosystem',
         badge: 'new', mono: 'PF', color: '#B4470F',
-        short: 'Một nền tảng, hai phân hệ lớn: quản lý dự án đầu tư công và mua sắm theo dự toán.',
+        short: 'Hệ thống quản lý ngân sách, đầu tư công, mua sắm, tài sản và báo cáo tài chính công.',
         lead: 'PFMIS Ecosystem là hệ sinh thái số quản lý tài chính công, được SmartBooks đầu tư nghiên cứu, phát triển dưới dạng nền tảng (platform). Trên cùng một hệ thống, PFMIS Ecosystem số hóa hai mảng nghiệp vụ lớn là quản lý dự án đầu tư công và mua sắm theo dự toán, từ lập hồ sơ, thẩm định, phê duyệt đến cấp phát, thanh toán, quyết toán và báo cáo.',
         overview: [
           {
@@ -147,7 +147,7 @@ var PRODUCTS = [
       {
         slug: 'pabmis', group: 'tai-chinh-cong', name: 'PABMIS Ecosystem', full: 'Hệ sinh thái số quản lý dự án đầu tư công PABMIS Ecosystem',
         mono: 'PA', color: '#8F3509', logo: 'https://www.smartbooks.vn/media/product/1750741732_PABMIS_ecosystem_logo_png_800x800.png',
-        short: 'Nền tảng số quản lý dự án đầu tư sử dụng vốn ngân sách nhà nước, từ chuẩn bị đầu tư đến kết thúc đầu tư.',
+        short: 'Giúp theo dõi và quản lý dự án đầu tư công từ khi chuẩn bị đến khi quyết toán.',
         lead: 'PABMIS Ecosystem là nền tảng công nghệ số quản lý công tác quản lý dự án đầu tư sử dụng vốn ngân sách Nhà nước. PABMIS Ecosystem chuyển đổi số mọi hoạt động của dự án trên môi trường số từ giai đoạn chuẩn bị đầu tư, thực hiện đầu tư đến kết thúc đầu tư.',
         overview: [
           {
@@ -205,7 +205,7 @@ var PRODUCTS = [
       {
         slug: 'project-finance', group: 'tai-chinh-cong', name: 'SmartBooks Project Finance 2025', full: 'Phần mềm kế toán dự án đầu tư công SmartBooks Project Finance 2025',
         mono: 'PF25', color: '#006400',
-        short: 'Phần mềm kế toán dự án đầu tư công cho Ban quản lý dự án thuộc nhiều loại hình chủ đầu tư.',
+        short: 'Phần mềm kế toán dành cho ban quản lý dự án đầu tư công.',
         lead: 'Phần mềm kế toán dự án đầu tư công SmartBooks Project Finance 2025 là công cụ hỗ trợ công tác quản lý tài chính kế toán cho Ban quản lý dự án thuộc nhiều loại hình đơn vị chủ đầu tư khác nhau, bao gồm: các dự án sử dụng vốn ngân sách Nhà nước, các dự án sử dụng vốn ODA do các nhà tài trợ nước ngoài cung cấp, các dự án do các doanh nghiệp Nhà nước là chủ đầu tư. Ngoài các báo cáo theo Thông tư 24/2024/TT-BTC, phần mềm còn đáp ứng nhiều báo cáo theo các thông tư khác của Bộ Tài chính.',
         overview: [
           {
@@ -233,7 +233,7 @@ var PRODUCTS = [
       {
         slug: 'anu-online', group: 'ke-toan-hcsn', name: 'SmartBooks Anu Online', full: 'Phần mềm kế toán hành chính sự nghiệp SmartBooks Anu Online',
         mono: 'ANU', color: '#006400',
-        short: 'Kế toán hành chính sự nghiệp trên nền web: không cần cài đặt, cấp tài khoản cho từng người sử dụng.',
+        short: 'Phần mềm kế toán trên nền web dành cho đơn vị hành chính sự nghiệp.',
         lead: 'SmartBooks Anu Online là công cụ hỗ trợ kế toán viên thuộc các đơn vị hành chính sự nghiệp, các cơ quan, đơn vị nhà nước thực hiện hạch toán kế toán các nghiệp vụ chính xác hơn, hiệu quả hơn, có tính bảo mật cao và đáp ứng đầy đủ các Thông tư, quy định của Nhà nước.',
         overview: [
           { h: 'Giới thiệu chung', t: 'vlist', items: ['SmartBooks Anu Online tuân thủ và luôn đảm bảo đáp ứng theo các quy định, chuẩn mực kế toán Việt Nam.', 'Hệ thống tự động hóa các thao tác kế toán thủ công, từ đó tiết kiệm thời gian, chi phí; giúp lãnh đạo đưa ra các dự báo và quyết định nhanh chóng, chính xác.', 'Không cần cài đặt, không thu phí bản quyền, cấp tài khoản từng người sử dụng.'] },
@@ -270,7 +270,7 @@ var PRODUCTS = [
       {
         slug: 'plus-2018', group: 'ke-toan-hcsn', name: 'SmartBooks Plus 2018', full: 'Phần mềm kế toán hành chính sự nghiệp SmartBooks Plus 2018',
         mono: 'P18', color: '#3E4C59', logo: 'https://www.smartbooks.vn/media/product/1421469861_1357887348_3D-Box-100x155-Plus-2013.png', logoBox: true,
-        short: 'Phần mềm kế toán hành chính sự nghiệp, chạy trên máy đơn lẻ hoặc mạng nội bộ (LAN).',
+        short: 'Phần mềm kế toán hành chính sự nghiệp chạy trên máy đơn hoặc mạng nội bộ.',
         lead: 'SmartBooks Plus 2018 đáp ứng công tác quản lý tài chính kế toán của các đơn vị hành chính sự nghiệp. SmartBooks Plus 2018 phát triển theo chế độ Thông tư 107/2017/TT-BTC hướng dẫn chế độ kế toán hành chính sự nghiệp; Nghị định 11/2020/NĐ-CP quy định về thủ tục hành chính thuộc lĩnh vực Kho bạc Nhà nước; Thông tư số 45/2018/TT-BTC hướng dẫn chế độ quản lý và tính hao mòn, khấu hao tài sản cố định tại cơ quan, tổ chức, đơn vị và tài sản cố định do nhà nước giao cho doanh nghiệp quản lý.',
         overview: [
           { h: 'Giới thiệu', t: 'p', text: 'Phần mềm kế toán hành chính sự nghiệp SmartBooks Plus 2018 là công cụ trợ giúp trong công việc quản lý tài chính kế toán của các đơn vị hành chính sự nghiệp. Công việc kế toán chỉ còn là việc cập nhật các chứng từ gốc phát sinh hằng ngày như phiếu thu, phiếu chi, giấy rút dự toán… Các công việc mất nhiều thời gian như viết chứng từ, ghi sổ kế toán, lập báo cáo tài chính khi thực hiện bằng hình thức thủ công sẽ được máy tính tự động thực hiện.' },
@@ -304,7 +304,7 @@ var PRODUCTS = [
       {
         slug: 'plus-plus-2018', group: 'ke-toan-hcsn', name: 'SmartBooks Plus+ 2018', full: 'Phần mềm hợp nhất báo cáo tài chính đơn vị HCSN SmartBooks Plus+ 2018',
         mono: 'P+', color: '#3E4C59', logo: 'https://www.smartbooks.vn/media/product/1421470200_1357887348_3D-Box-100x155-Plus-2013.png', logoBox: true,
-        short: 'Tổng hợp, hợp nhất báo cáo tài chính cho đơn vị hành chính sự nghiệp cấp I và cấp II.',
+        short: 'Giúp đơn vị cấp I, cấp II hợp nhất báo cáo tài chính của đơn vị trực thuộc.',
         lead: 'SmartBooks Plus+ 2018 là phần mềm tổng hợp báo cáo tài chính áp dụng cho các đơn vị hành chính sự nghiệp cấp I và cấp II, dữ liệu được tổng hợp tự động từ phần mềm kế toán HCSN SmartBooks Plus bằng công nghệ mã vạch, file mềm hoặc nhập trực tiếp trên SmartBooks Plus+ 2018.',
         overview: [
           { h: 'Ba cách đưa dữ liệu vào phần mềm', t: 'aud', items: [['Quét mã vạch', 'Tổng hợp tự động từ mã vạch trên chứng từ, phù hợp khi khối lượng chứng từ lớn.'], ['Nhập từ tệp mềm', 'Tổng hợp tự động từ tệp dữ liệu do đơn vị cấp dưới gửi lên.'], ['Nhập trực tiếp', 'Nhập thẳng trên phần mềm với các chứng từ phát sinh lẻ.']] },
@@ -323,7 +323,7 @@ var PRODUCTS = [
       {
         slug: 'sme-2017', group: 'doanh-nghiep', name: 'SmartBooks SME 2017', full: 'Phần mềm kế toán doanh nghiệp nhỏ và vừa SmartBooks SME 2017',
         mono: 'SME', color: '#3E4C59', logo: 'https://www.smartbooks.vn/media/product/1421468738_1357887259_3D-Box-100x155-SME-2013.png', logoBox: true,
-        short: 'Phần mềm kế toán cho doanh nghiệp nhỏ và vừa, gồm 14 phân hệ.',
+        short: 'Phần mềm kế toán dành cho doanh nghiệp nhỏ và vừa.',
         lead: 'Phần mềm kế toán SmartBooks SME 2017 được xây dựng nhằm hỗ trợ công tác quản lý tài chính kế toán cho doanh nghiệp nhỏ và vừa, tuân thủ chế độ kế toán do Bộ Tài chính ban hành theo Quyết định số 200/2014/QĐ-BTC cho doanh nghiệp và Quyết định số 33/2016/QĐ-BTC cho doanh nghiệp vừa và nhỏ.',
         overview: [
           { h: 'Giới thiệu', t: 'p', text: 'Phần mềm kế toán doanh nghiệp nhỏ và vừa SmartBooks SME là công cụ hỗ trợ công việc hạch toán kế toán của các doanh nghiệp. Công việc kế toán chỉ còn là việc cập nhật các chứng từ gốc phát sinh hằng ngày như hóa đơn mua hàng, hóa đơn bán hàng, phiếu nhập kho, phiếu xuất kho… Các công việc mất nhiều thời gian như viết chứng từ, ghi sổ kế toán, lập báo cáo tài chính khi thực hiện bằng hình thức thủ công hầu hết sẽ được máy tính tự động hóa.' },
@@ -378,14 +378,14 @@ var PRODUCTS = [
       },
       /* ---------------- Smart Hospital ---------------- */
       {
-        slug: 'smart-hospital', group: 'chuyen-doi-so', name: 'Bệnh viện thông minh Smart Hospital', full: 'Giải pháp Bệnh viện thông minh Smart Hospital',
+        slug: 'smart-hospital', group: 'chuyen-doi-so', name: 'Bệnh viện thông minh', full: 'Giải pháp Bệnh viện thông minh',
         badge: 'idea', mono: 'SH', color: '#7A2E08',
-        short: 'Mô hình kết nối liên lạc đa kênh, thiết bị IoT, Trung tâm điều hành IOC và phần mềm nghiệp vụ bệnh viện.',
-        lead: 'Smart Hospital là mô hình giải pháp đề xuất chuyển đổi số cho bệnh viện, hướng tới kết nối người bệnh, thiết bị tại điểm chạm và dữ liệu nghiệp vụ về một trung tâm điều hành. Mô hình giải pháp gồm: liên lạc đa kênh; thiết bị IoT; Trung tâm điều hành Bệnh viện thông minh (IOC); tích hợp dữ liệu từ phần mềm nghiệp vụ bệnh viện.',
+        short: 'Mô hình đề xuất giúp bệnh viện tiếp nhận người bệnh và theo dõi số liệu điều hành.',
+        lead: 'Bệnh viện thông minh là mô hình giải pháp đề xuất chuyển đổi số cho bệnh viện, hướng tới kết nối người bệnh, thiết bị tại điểm chạm và dữ liệu nghiệp vụ về một trung tâm điều hành. Mô hình giải pháp gồm: liên lạc đa kênh; thiết bị IoT; Trung tâm điều hành Bệnh viện thông minh (IOC); tích hợp dữ liệu từ phần mềm nghiệp vụ bệnh viện.',
         overview: [
           {
             h: 'Giới thiệu chung', t: 'list', items: [
-              'Smart Hospital là mô hình giải pháp đề xuất kết nối liên lạc với người bệnh, thiết bị tại điểm chạm và dữ liệu điều hành trên một nền tảng, phục vụ người bệnh trước, trong và sau khám.',
+              'Bệnh viện thông minh là mô hình giải pháp đề xuất kết nối liên lạc với người bệnh, thiết bị tại điểm chạm và dữ liệu điều hành trên một nền tảng, phục vụ người bệnh trước, trong và sau khám.',
               'Giải pháp hướng tới giải quyết các khó khăn phổ biến tại bệnh viện: phần mềm đầu tư theo từng giai đoạn, từ nhiều nhà cung cấp nên dữ liệu phân tán; báo cáo, theo dõi chỉ tiêu còn thủ công; tiếp đón, đăng ký, thanh toán chủ yếu qua quầy; các điểm liên lạc với người bệnh (cuộc gọi, chuông gọi, phản ánh) khó theo dõi.',
               'Nhu cầu liên lạc với người bệnh dự báo tăng mạnh: năm 2025 có khoảng 200 triệu lượt khám chữa bệnh, gần 180 triệu lượt BHYT (Bộ Y tế qua VnEconomy, 02/2026); từ năm 2026, người dân được khám định kỳ hoặc sàng lọc miễn phí ít nhất 1 lần/năm (Nghị quyết 72-NQ/TW).',
               'Giải pháp chỉ tích hợp để lấy dữ liệu từ HIS, LIS, RIS/PACS, EMR…, không thay thế phần mềm bệnh viện đang sử dụng; kết nối trong phạm vi dữ liệu bệnh viện cho phép; triển khai theo giai đoạn, phù hợp quy mô và ngân sách.']
@@ -428,7 +428,7 @@ var PRODUCTS = [
       {
         slug: 'truong-hoc-thong-minh', group: 'chuyen-doi-so', name: 'Trường học thông minh', full: 'Giải pháp Trường học thông minh',
         badge: 'idea', mono: 'TH', color: '#006400',
-        short: 'Mô hình ứng dụng công nghệ số trong quản lý, điều hành nhà trường.',
+        short: 'Mô hình đề xuất giúp nhà trường liên lạc với phụ huynh và theo dõi số liệu quản lý.',
         lead: 'Trường học thông minh là mô hình giải pháp đề xuất ứng dụng công nghệ số trong công tác quản lý, điều hành của nhà trường, hướng tới kết nối thông tin giữa nhà trường với giáo viên, học sinh và phụ huynh, đồng thời hỗ trợ Ban Giám hiệu điều hành dựa trên dữ liệu.',
         overview: [
           {

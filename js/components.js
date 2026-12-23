@@ -24,8 +24,12 @@ function awardCard(k) {
       }
 
 function videoCard(v) {
-        return '<article class="vcard"><div class="vbox"><button type="button" data-yt="' + v[0] + '" aria-label="Phát video: ' + esc(v[1]) + '"><span>Phát video</span></button></div><div class="vb"><h3>' + esc(v[1]) + '</h3><p>' + esc(v[2]) + ' · PABMIS Ecosystem</p></div></article>';
-      }
+  /* YouTube chặn khung nhúng (lỗi 153) khi trang mở trực tiếp từ file, nên lúc đó hiện ảnh bìa dẫn sang YouTube */
+  var frame = location.protocol === 'file:'
+    ? '<a class="vthumb" href="https://www.youtube.com/watch?v=' + v[0] + '" target="_blank" rel="noopener" aria-label="Xem trên YouTube: ' + esc(v[1]) + '"><img src="https://i.ytimg.com/vi/' + v[0] + '/hqdefault.jpg" alt=""></a>'
+    : '<iframe src="https://www.youtube.com/embed/' + v[0] + '" title="' + esc(v[1]) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+  return '<article class="vcard"><div class="vbox">' + frame + '</div><div class="vb"><h3>' + esc(v[1]) + '</h3><p>' + esc(v[2]) + ' · PABMIS Ecosystem</p></div></article>';
+}
 
 /* ---------- Block renderer ---------- */
 function mockHTML(kind) {

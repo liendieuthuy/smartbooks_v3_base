@@ -41,10 +41,10 @@ function pHome() {
         /* ---- Hero ---- */
         var hero = '<section class="bs-hero"><div class="wrap bs-hero-in">' +
           '<div class="bs-hero-l">' +
-          '<h1 class="bs-h1">Nền tảng số cho<br><span style="color:var(--or-d)">tài chính công</span> và <span style="color:#008000">đầu tư công</span></h1>' +
-          '<p class="bs-lead">Cơ quan quản lý, chủ đầu tư, ban quản lý dự án và đơn vị hành chính sự nghiệp làm việc trên cùng một hệ thống, cùng một nguồn dữ liệu, từ lập kế hoạch vốn đến quyết toán.</p>' +
-          '<div class="bs-cta"><a class="btn btn-p" href="#/dat-lich-demo">Đặt lịch demo <span aria-hidden="true">→</span></a>' +
-          '<a class="btn btn-o" href="#/san-pham">Xem sản phẩm</a></div>' +
+          '<h1 class="bs-h1 bs-h1-main">Giải pháp số cho <span style="color:var(--pr)">tài chính công, đầu tư công</span> và <span style="color:#008000">kế toán</span></h1>' +
+          '<p class="bs-lead bs-lead-ruled">SmartBooks phát triển hệ sinh thái phần mềm quản lý tài chính công, quản lý dự án đầu tư công và kế toán cho cơ quan nhà nước, đơn vị hành chính sự nghiệp và doanh nghiệp.</p>' +
+          '<div class="bs-cta"><a class="btn btn-p" href="#/dung-thu">Đăng ký dùng thử</a>' +
+          '<a class="btn btn-g" href="#/san-pham">Xem sản phẩm</a></div>' +
           '</div>' +
           '<div class="bs-hero-r"><div class="bs-shot"><div class="bs-shot-bar"><i class="bs-dot" data-i="0" style="cursor:pointer;background:var(--or-d)"></i><i class="bs-dot" data-i="1" style="cursor:pointer;background:#CBD5E1"></i><i class="bs-dot" data-i="2" style="cursor:pointer;background:#CBD5E1"></i><span id="bsShotLbl">PFMIS Đầu tư công</span></div>' +
           '<div style="position:relative;overflow:hidden;background:#fff">' +
@@ -58,7 +58,7 @@ function pHome() {
         var TICK = [
           ['PFMIS Ecosystem', 'bank'], ['PABMIS Ecosystem', 'tool'], ['SmartBooks Project Finance', 'ledger'],
           ['SmartBooks Anu Online', 'ledger'], ['SmartBooks Plus 2018', 'ledger'], ['SmartBooks Plus+ 2018', 'ledger'],
-          ['SmartBooks SME 2017', 'case'], ['Smart Hospital', 'shield'], ['Trường học thông minh', 'users']
+          ['SmartBooks SME 2017', 'case'], ['Bệnh viện thông minh', 'shield'], ['Trường học thông minh', 'users']
         ];
         var TICK2 = [
           ['Kế hoạch vốn trung hạn', 'spark'], ['Kế hoạch vốn hàng năm', 'spark'], ['Thẩm định, phê duyệt', 'spark'],

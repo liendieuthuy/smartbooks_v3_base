@@ -42,3 +42,8 @@
 @media (max-width: 640px) { .fl-b { width: 46px; height: 46px } .fl-pop { right: 0; bottom: 60px; width: calc(100vw - 20px); max-height: calc(100vh - 76px) } }
 .fl-b:hover, .fl-b:focus-visible { animation-play-state: paused }
 @media (max-width: 640px) { .fl-pop { position: fixed; left: 10px; right: 10px; width: auto } }
+
+/* kéo di chuyển cụm nút */
+.fl-b, .fl-tip { touch-action: none; user-select: none; -webkit-user-select: none }
+.fl.dragging, .fl.dragging * { cursor: grabbing !important }
+.fl.dragging .fl-b { animation: none }

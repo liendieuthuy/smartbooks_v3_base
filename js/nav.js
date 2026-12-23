@@ -19,7 +19,7 @@ function renderHeader() {
               </svg></button>
             <div class="drop" id="drop-tn">
               <div class="drop-sub">
-                <a href="#/tin-tuc-tai-lieu/noi-bo">Tin tức <span aria-hidden="true">›</span></a>
+                <a href="#/tin-tuc-tai-lieu/noi-bo">Tin tức <span aria-hidden="true">▾</span></a>
                 <div class="drop-fly">
                   <a href="#/tin-tuc-tai-lieu/noi-bo">Tin tức nội bộ</a>
                   <a href="#/tin-tuc-tai-lieu/chinh-sach">Chính sách pháp luật</a>
@@ -117,19 +117,26 @@ function setActiveNav(top) {
       }
 
 /* ---------- Footer ---------- */
+var ICO = {
+  zalo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C6.2 2.5 1.5 6.4 1.5 11.2c0 2.7 1.5 5.1 3.8 6.7L4.4 21.5l3.9-2.1c1.1.3 2.2.4 3.7.4 5.8 0 10.5-3.9 10.5-8.7S17.8 2.5 12 2.5z" fill="currentColor"/><text x="12" y="15" text-anchor="middle" font-size="7.5" font-weight="700" font-family="Arial" fill="#0068FF">Zalo</text></svg>',
+  facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z" fill="currentColor"/></svg>',
+  youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z" fill="currentColor"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .5 0 .8.1V9.1a6.3 6.3 0 1 0 5.5 6.3V8.9a8 8 0 0 0 4.7 1.5V7a4.7 4.7 0 0 1-4.7-4.7z" fill="currentColor"/></svg>'
+};
+var socials = [
+  { k: 'zalo', n: 'Zalo', href: 'https://zalo.me/0936334366' },
+  { k: 'facebook', n: 'Facebook', href: 'https://facebook.com/smartbooks' },
+  { k: 'youtube', n: 'YouTube', href: 'https://www.youtube.com/@SmartBooksMeeting' },
+  { k: 'tiktok', n: 'TikTok', href: 'https://tiktok.com/@smartbooks.vn' }
+];
+/* Nút mạng xã hội có logo, dùng ở footer và trang Liên hệ */
+function socialButtons() {
+  return '<div class="ftr-soc">' + socials.map(function (s) {
+    return '<a class="ftr-soc-' + s.k + '" href="' + s.href + '" target="_blank" rel="noopener" title="' + s.n + '" aria-label="' + s.n + ' SmartBooks">' + ICO[s.k] + '</a>';
+  }).join('') + '</div>';
+}
+
 function renderFooter() {
-        var ICO = {
-          zalo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C6.2 2.5 1.5 6.4 1.5 11.2c0 2.7 1.5 5.1 3.8 6.7L4.4 21.5l3.9-2.1c1.1.3 2.2.4 3.7.4 5.8 0 10.5-3.9 10.5-8.7S17.8 2.5 12 2.5z" fill="currentColor"/><text x="12" y="15" text-anchor="middle" font-size="7.5" font-weight="700" font-family="Arial" fill="#0068FF">Zalo</text></svg>',
-          facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z" fill="currentColor"/></svg>',
-          youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z" fill="currentColor"/></svg>',
-          tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .5 0 .8.1V9.1a6.3 6.3 0 1 0 5.5 6.3V8.9a8 8 0 0 0 4.7 1.5V7a4.7 4.7 0 0 1-4.7-4.7z" fill="currentColor"/></svg>'
-        };
-        var socials = [
-          { k: 'zalo', n: 'Zalo', href: 'https://zalo.me/smartbooks' },
-          { k: 'facebook', n: 'Facebook', href: 'https://facebook.com/smartbooks' },
-          { k: 'youtube', n: 'YouTube', href: 'https://www.youtube.com/@SmartBooksMeeting' },
-          { k: 'tiktok', n: 'TikTok', href: 'https://tiktok.com/@smartbooks.vn' }
-        ];
         var main = SITE.offices.filter(function (o) { return o.name === 'Trụ sở chính'; })[0];
         var order = ['Đà Nẵng', 'TP. Hồ Chí Minh'];
         var branches = SITE.offices.filter(function (o) { return o.name !== 'Trụ sở chính'; })
@@ -139,9 +146,7 @@ function renderFooter() {
         var head = '<div class="ftr-logo"><a class="flogo" href="#/"><img src="' + IMG.logo + '" alt="SmartBooks" width="200" height="16"></a></div><div class="ftr-cols">' +
           col('Công ty TNHH SmartBooks', main.addr, [['Hotline', '<a href="tel:19001821">' + SITE.hotline + '</a>'], ['Email', '<a href="mailto:' + SITE.email + '">' + SITE.email + '</a>'], ['Website', '<a href="' + SITE.old + '">smartbooks.vn</a>']]) +
           branches.map(function (o) { return col(o.name, o.addr, [['Hotline', telLinks(o.phones)]]); }).join('') + '</div>';
-        var social = '<div class="ftr-soc">' + socials.map(function (s) {
-          return '<a class="ftr-soc-' + s.k + '" href="' + s.href + '" target="_blank" rel="noopener" title="' + s.n + '" aria-label="' + s.n + ' SmartBooks">' + ICO[s.k] + '</a>';
-        }).join('') + '</div>';
+        var social = socialButtons();
         $('#ftr').innerHTML = '<div class="wrap">' + head +
           '<div class="ftr-b"><span>© ' + new Date().getFullYear() + ' Công ty TNHH SmartBooks</span>' + social + '</div></div>';
       }

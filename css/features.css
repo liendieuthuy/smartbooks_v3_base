@@ -6,8 +6,6 @@
 .ft svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto }
 .ft .ft-dia, .ft .ft-shot { margin-top: 20px; text-align: left }
 .ft-block { padding-top: 44px }
-.ft-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px }
-.ft-tags span { border: 1px solid var(--gr-d); color: var(--gr-d); border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 600 }
 
 
 .ft-shot { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--sh) }
@@ -69,8 +67,6 @@
 .ft .ft-dia, .ft .ft-shot { margin-top: 12px }
 .ft-dia { padding: 16px }
 .ft-block { padding-top: 24px }
-.ft-tags { display: inline; margin: 0 }
-.ft-tags span { display: inline-block; margin: 0 0 0 4px; padding: 1px 10px }
 .ft .ft-mod .ft-shot { max-width: 860px; margin-inline: auto }
 .ft-hub > b { margin-bottom: 0 }
 @media (min-width: 901px) { .ft-hub { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
@@ -79,11 +75,37 @@
 
 /* căn trái toàn bộ, ý nghiệp vụ dùng gạch ngang */
 .ft { text-align: left; max-width: none }
-.ft-about p { line-height: 1.75; max-width: 1080px; margin-top: 8px }
+.ft-about p { line-height: 1.75; max-width: none; margin-top: 8px }
+
+.pd-new ul { list-style: none; margin: 14px 0 0; padding: 0; max-width: none }
+.pd-new li::before { content: '-'; position: absolute; left: 2px; color: var(--pr); font-weight: 700 }
+.ft-block > p { max-width: none; line-height: 1.7; margin-top: 6px }
+.ft-hub > div { align-items: flex-start }
+.ft-hub strong { display: block; margin-bottom: 4px }
+.ft-hub span { font-size: 14px; line-height: 1.55; font-weight: 400 }
+/* phân hệ PFMIS: dòng thời gian trái - phải */
 .ft-mod { padding-top: 34px }
 .ft-mod h2 { color: #b4470f; margin-bottom: 8px }
-.ft-mod > p { max-width: 1080px }
-.ft-dash, .pd-new ul { list-style: none; margin: 14px 0 0; padding: 0; max-width: 1080px }
-.ft-dash li, .pd-new li { position: relative; padding-left: 18px; line-height: 1.7; margin-top: 8px }
-.ft-dash li::before, .pd-new li::before { content: '-'; position: absolute; left: 2px; color: var(--pr); font-weight: 700 }
-.ft-dash .ft-seq { display: block; font-size: 13.5px; font-weight: 600; color: var(--gr-d) }
+.ft-zig { list-style: none; margin: 18px 0 0; padding: 0; position: relative; text-align: left }
+.ft-zig::before { content: ''; position: absolute; left: 50%; top: 0; bottom: -10px; width: 2px; margin-left: -1px; background: #e8d5c6 }
+.ft-zig li { position: relative; width: calc(50% - 30px); background: var(--white); border: 1.5px solid var(--line); border-radius: 14px; padding: 9px 14px; transition: border-color .2s, box-shadow .2s }
+.ft-zig li:hover { border-color: var(--pr); box-shadow: var(--sh) }
+.ft-zig li:nth-child(even) { margin-left: calc(50% + 30px) }
+.ft-zig li:nth-child(n+2) { margin-top: -14px }
+.ft-zig li::before { content: ''; position: absolute; top: 19px; right: -31px; width: 29px; height: 2px; background: #e8d5c6 }
+.ft-zig li:nth-child(even)::before { right: auto; left: -31px }
+.ft-zig li::after { content: ''; position: absolute; top: 13px; right: -38px; width: 14px; height: 14px; border-radius: 50%; background: var(--pr); box-shadow: 0 0 0 4px var(--white) }
+.ft-zig li:nth-child(even)::after { right: auto; left: -38px }
+.ft-zig h3 { font-size: 1.02rem }
+.ft-zig p { font-size: 14px }
+.ft-seq { display: flex; flex-wrap: wrap; gap: 6px 0; margin-top: 4px }
+.ft-seq span { font-size: 12.5px; font-weight: 600; color: var(--gr-d) }
+.ft-seq span + span::before { content: '→'; color: #b9a596; margin: 0 7px }
+.ft .ft-end { position: relative; width: fit-content; margin: 10px auto 0; background: var(--pr); color: #fff; border-radius: 999px; padding: 7px 22px; font-weight: 700 }
+@media (max-width: 900px) {
+  .ft-zig::before { left: 7px }
+  .ft-zig li, .ft-zig li:nth-child(even) { width: auto; margin-left: 30px }
+  .ft-zig li:nth-child(n+2) { margin-top: 8px }
+  .ft-zig li::before, .ft-zig li:nth-child(even)::before { right: auto; left: -23px; width: 22px }
+  .ft-zig li::after, .ft-zig li:nth-child(even)::after { right: auto; left: -30px }
+}

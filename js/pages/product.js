@@ -37,9 +37,10 @@ function pProducts() {
   prodPage = 1; prodAll = false;
   var groups = '<select id="prod-group" class="select" aria-label="Lĩnh vực"><option value="">Tất cả lĩnh vực</option>' + GROUPS.map(function (g) { return '<option value="' + g.id + '">' + esc(g.name) + '</option>'; }).join('') + '</select>';
   setTimeout(prodRender);
-  return '<h1 class="sr">Sản phẩm</h1><section class="sec-s"><div class="wrap">' + filterBar('prod-q', 'Tìm sản phẩm...', groups) + '<div class="pl-grid">' + productsOrdered().map(function (p) {
-      return '<a class="pl-card prod-card" data-group="' + p.group + '" data-text="' + esc((p.name + ' ' + p.short).toLowerCase()) + '" href="#/san-pham/' + p.slug + '"><span class="pl-img"><img src="' + productImg(p.slug, 's0') + '" alt="" loading="lazy"></span>' +
-        '<span class="pl-b"><b>' + esc(p.name) + '</b><span>' + esc(p.short) + '</span><em>Xem chi tiết →</em></span></a>';
+  return '<h1 class="sr">Sản phẩm</h1><section class="sec-s"><div class="wrap">' + filterBar('prod-q', 'Tìm sản phẩm...', groups) + '<div class="prow-grid">' + productsOrdered().map(function (p) {
+      return '<a class="prod-card prow" data-group="' + p.group + '" data-text="' + esc((p.name + ' ' + p.short).toLowerCase()) + '" href="#/san-pham/' + p.slug + '">' +
+        '<span class="prow-logo" style="--c:' + p.color + '"><i>' + esc(p.mono) + '</i>' + (p.logo ? '<img src="' + p.logo + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>' +
+        '<span class="prow-b"><b>' + esc(p.name) + '</b><span>' + esc(p.short) + '</span><em>Xem chi tiết →</em></span></a>';
     }).join('') + '</div><p class="muted" id="prod-empty" hidden>Không có sản phẩm phù hợp.</p><nav class="job-pager" id="prod-pager" aria-label="Phân trang sản phẩm"></nav></div></section>';
 }
 
@@ -59,55 +60,17 @@ document.addEventListener('click', function (e) {
   prodRender();
 });
 
-/* ---------- Tính năng: mỗi mục [tiêu đề, mô tả, các ý, ảnh] — rút từ dữ liệu sản phẩm ---------- */
-var SHOW = {
-  'pfmis': [
-    ['Phân hệ Đầu tư: Quản lý từ chủ trương đến quyết toán dự án.'],
-    ['Phân hệ Mua sắm: Quản lý từ nhu cầu đến quyết toán hằng năm.']
-  ],
-  'pabmis': [
-    ['Quyết toán dự án hoàn thành', 'Theo dõi hồ sơ đề nghị quyết toán cùng nguồn vốn, chi phí đầu tư, công nợ và tài sản.', ['Đề nghị, thẩm tra, phê duyệt quyết toán', 'Đối chiếu với cơ quan thanh toán'], 'assets/pabmis_sanpham.png'],
-    ['Bốn thành phần theo vai trò', 'Cơ quan quản lý đầu tư, ban quản lý dự án và kế toán làm việc liên thông.', ['PABMIS uni: cơ quan quản lý đầu tư', 'PABMIS pmu: ban quản lý dự án', 'SmartBooks pmu: kế toán ban quản lý dự án', 'SmartBooks anu: kế toán đơn vị hành chính sự nghiệp']],
-    ['Quản lý suốt vòng đời dự án', 'Từ chuẩn bị đầu tư, thực hiện đầu tư đến kết thúc dự án.', ['Kế hoạch vốn, giải phóng mặt bằng', 'Tiến độ, giám sát dự án', 'Kế toán, quyết toán, tài liệu dự án']],
-    ['Điều hành và phân tích dữ liệu', 'Điều hành công việc, phân tích tổng hợp và chia sẻ dữ liệu trên cùng hệ thống.', ['Phân tích tổng hợp dữ liệu (BI)', 'Tích hợp chia sẻ dữ liệu', 'Nhắn tin, email, lịch làm việc, ký số']]
-  ],
-  'project-finance': [
-    ['Chứng từ và giải ngân', 'Tự động định khoản, xác định giá trị trên chứng từ và kết nối dịch vụ công Kho bạc Nhà nước.', ['Thực chi, tạm ứng, thu hồi tạm ứng theo hợp đồng', 'Đề nghị thanh toán, giấy rút vốn']],
-    ['Phân bổ chi phí và quyết toán', 'Tự động phân bổ chi phí cho các dự án và kết chuyển khi dự án hoàn thành.', ['Chi phí ban quản lý dự án', 'Chi phí XDCB dở dang', 'Thuế GTGT, bảo hành công trình']],
-    ['Quản lý dự án và kế toán', 'Theo dõi tổng mức đầu tư, dự toán, kế hoạch vốn và hợp đồng cùng sổ sách kế toán.', ['Tiền mặt, tiền gửi, công nợ', 'Tiền lương, vật tư, tài sản cố định', 'Hồ sơ pháp lý']],
-    ['Báo cáo theo quy định', 'Báo cáo tài chính, quyết toán theo Thông tư 24/2024/TT-BTC và các thông tư khác của Bộ Tài chính.', ['Tình hình thực hiện kế hoạch vốn, hợp đồng', 'Nợ đọng xây dựng cơ bản']]
-  ],
-  'anu-online': [
-    ['Làm việc trên nền web', 'Không cần cài đặt, cấp tài khoản cho từng người sử dụng.', ['Sao lưu và phục hồi dữ liệu', 'Xem số liệu liên năm']],
-    ['Dự toán và quản lý thu', 'Số hóa quy trình lập dự toán thu, chi theo giai đoạn và hằng năm.', ['Đối chiếu, cảnh báo khi vượt định mức', 'Chứng từ, báo cáo thu theo quy định']],
-    ['Dự án đầu tư và tài sản', 'Hạch toán dự án đầu tư và quản lý tài sản cố định theo quy định.', ['Danh mục dùng chung cho các phân hệ', 'Hao mòn, khấu hao tài sản cố định']]
-  ],
-  'plus-2018': [
-    ['Dự toán ngân sách', 'Lập dự toán, giấy rút dự toán và đối chiếu tình hình sử dụng tại Kho bạc.', ['Chi tiết theo mục lục ngân sách', 'Chi tiết theo chương trình, dự án']],
-    ['Tìm kiếm và báo cáo', 'Tìm đến từng dòng chứng từ và tra ngược chứng từ gốc.', ['Báo cáo theo chế độ kế toán', 'Kết xuất Excel, XML, mã vạch']],
-    ['Máy đơn hoặc mạng nội bộ', 'Chạy trên máy đơn lẻ hoặc mạng LAN, phân quyền đến từng chức năng và báo cáo.', []]
-  ],
-  'plus-plus-2018': [
-    ['Ba cách đưa dữ liệu vào', 'Tổng hợp dữ liệu từ đơn vị cấp dưới theo cách phù hợp với khối lượng chứng từ.', ['Quét mã vạch', 'Nhập từ tệp mềm', 'Nhập trực tiếp']],
-    ['Hợp nhất báo cáo tài chính', 'Dành cho đơn vị hành chính sự nghiệp cấp I và cấp II.', ['Sổ và báo cáo theo chế độ kế toán']],
-    ['Đào tạo và hỗ trợ', 'Cài đặt, hướng dẫn sử dụng và hỗ trợ nhập số liệu thực tế.', ['Bảo hành 12 tháng']]
-  ],
-  'sme-2017': [
-    ['14 phân hệ nghiệp vụ', 'Từ ngân sách, tiền mặt, tiền gửi đến mua hàng và các phân hệ kế toán khác.', ['Đối chiếu kho bạc, ngân hàng', 'Công nợ theo nhà cung cấp']],
-    ['Truy ngược từ báo cáo', 'Từ số liệu tổng hợp đến chứng từ đầu vào chỉ trong vài thao tác.', ['Lưu chứng từ Word, Excel, PDF, ảnh quét', 'Kết xuất Excel, PDF, HTML, XML']],
-    ['Công nợ và hóa đơn', 'Tự động kiểm tra công nợ và gửi thông báo cho khách hàng.', ['Gửi email kèm tệp PDF', 'Quản lý xuất hóa đơn GTGT']]
-  ],
-  'smart-hospital': [
-    ['Liên lạc đa kênh', 'Mô hình đề xuất: hợp nhất tổng đài, ứng dụng người bệnh, tin nhắn và email.', ['Lễ tân AI tiếp nhận cuộc gọi, không chẩn đoán', 'Đường dây nóng có phiếu xử lý theo thời hạn']],
-    ['Thiết bị tại điểm chạm', 'Người bệnh tự phục vụ khi đăng ký khám, lấy số và thanh toán.', ['Robot tiếp đón, kiosk check-in', 'POS thanh toán, nhà thuốc tự động', 'Nút gọi đầu giường']],
-    ['Trung tâm điều hành IOC', 'Kết nối dữ liệu để giao việc, cảnh báo và theo dõi chỉ tiêu.', ['Dashboard, báo cáo điều hành', 'Phân tích xu hướng, hỗ trợ dự báo']],
-    ['Kết nối phần mềm bệnh viện', 'Chỉ lấy dữ liệu từ HIS, LIS, PACS, EMR; không thay thế phần mềm đang dùng.', []]
-  ],
-  'truong-hoc-thong-minh': [
-    ['Kết nối nhà trường và phụ huynh', 'Mô hình đề xuất: thông báo theo lớp, khối, toàn trường và tiếp nhận ý kiến.', ['Ứng dụng dành cho phụ huynh', 'Phản ánh có người xử lý và thời hạn trả lời']],
-    ['Thiết bị tại điểm chạm', 'Ghi nhận chuyên cần và đưa thông tin đến đúng nơi.', ['Điểm danh, cổng ra vào', 'Màn hình thông tin, thiết bị lớp học']],
-    ['Trung tâm điều hành', 'Ban Giám hiệu theo dõi và giao việc trên dữ liệu tổng hợp.', ['Dashboard và báo cáo']]
-  ]
+/* Đoạn giới thiệu ở đầu trang từng sản phẩm */
+var HERO = {
+  "pfmis": "PFMIS Ecosystem là hệ thống quản lý tài chính công dành cho chính quyền và đơn vị dùng ngân sách. Đơn vị lập dự toán, theo dõi thu chi, đầu tư, mua sắm, tài sản và quyết toán trên cùng một nền tảng.",
+  "pabmis": "PABMIS Ecosystem là nền tảng quản lý dự án đầu tư công, một thành phần của PFMIS Ecosystem. Cơ quan quản lý và ban quản lý dự án theo dõi vốn, tiến độ, thanh toán đến khi dự án được quyết toán.",
+  "project-finance": "SmartBooks Project Finance 2025 là phần mềm kế toán dành cho ban quản lý dự án đầu tư công. Kế toán lập chứng từ, theo dõi vốn và hợp đồng, giao dịch với Kho bạc và lập báo cáo theo quy định.",
+  "anu-online": "SmartBooks Anu Online là phần mềm kế toán trên nền web dành cho đơn vị hành chính sự nghiệp. Kế toán viên lập dự toán, hạch toán và lập báo cáo qua trình duyệt mà không phải cài đặt trên máy.",
+  "plus-2018": "SmartBooks Plus 2018 là phần mềm kế toán hành chính sự nghiệp chạy trên máy đơn hoặc mạng nội bộ. Kế toán cập nhật chứng từ gốc, phần mềm ghi sổ, đối chiếu dự toán và lập báo cáo tài chính.",
+  "plus-plus-2018": "SmartBooks Plus+ 2018 là phần mềm hợp nhất báo cáo tài chính cho đơn vị cấp I và cấp II. Đơn vị cấp trên nhận dữ liệu từ đơn vị trực thuộc và tổng hợp tự động, không phải cộng gộp bằng tay.",
+  "sme-2017": "SmartBooks SME 2017 là phần mềm kế toán dành cho các doanh nghiệp có quy mô nhỏ và vừa. Kế toán ghi nhận chứng từ, theo dõi tiền, hàng hóa, công nợ và lập báo cáo theo chế độ Bộ Tài chính.",
+  "smart-hospital": "Bệnh viện thông minh là mô hình giải pháp đề xuất để bệnh viện tiếp nhận và phục vụ người bệnh. Người bệnh liên lạc qua nhiều kênh, tự làm thủ tục, còn Ban Giám đốc theo dõi số liệu điều hành.",
+  "truong-hoc-thong-minh": "Trường học thông minh là mô hình giải pháp đề xuất cho công tác quản lý, điều hành nhà trường. Nhà trường liên lạc với phụ huynh, ghi nhận chuyên cần và tổng hợp số liệu cho Ban Giám hiệu."
 };
 
 /* Khối nội dung gốc, dùng cho tab Tính năng mới */
@@ -127,6 +90,12 @@ function productTabs() {
         return [['tinh-nang-moi', 'Tính năng mới'], ['tinh-nang', 'Tính năng'], ['gia', 'Giá'], ['khach-hang', 'Khách hàng'], ['tai-lieu', 'Tài liệu'], ['video', 'Video']];
       }
 
+/* Câu đầu làm nổi bật, các câu sau là phần giải thích */
+function heroText(t) {
+  var i = t.indexOf('. ') + 1;
+  return '<p class="pd-lead">' + esc(i ? t.slice(0, i) : t) + '</p>' + (i ? '<p class="pd-more">' + esc(t.slice(i + 1)) + '</p>' : '');
+}
+
 function pProduct(slug, tab) {
         var p = P[slug]; if (!p) return pNotFound();
         var tabs = productTabs(p);
@@ -137,9 +106,7 @@ function pProduct(slug, tab) {
         var cta = isDir ? 'Đăng ký tư vấn' : 'Đặt lịch demo';
         var shot = productImg(p.slug, 's1');
         var hero = '<header class="pd-hero"><div class="wrap pd-hero-in"><div><h1>' + esc(p.name) + '</h1>' +
-          '<p>' + esc(p.slug === 'pfmis' ? 'Hệ thống quản lý tài chính công cho hai lĩnh vực nghiệp vụ: đầu tư công và mua sắm theo dự toán.' : p.short) + '</p>' + (isDir ? '<p class="pd-note">Mô hình giải pháp đề xuất; phạm vi triển khai thống nhất theo từng đơn vị.</p>' : '') +
-          (p.slug === 'pabmis' ? '<p class="pd-note">Thành phần trong hệ sinh thái <a href="#/san-pham/pfmis">PFMIS Ecosystem</a>.</p>' : '') +
-          ((SHOW[p.slug] || []).length ? '<ul class="pd-points">' + SHOW[p.slug].slice(0, 4).map(function (s) { return '<li>' + esc(s[0]) + '</li>'; }).join('') + '</ul>' : '') +
+          heroText(HERO[p.slug]) +
           '<div class="ph-acts"><a class="btn btn-p" href="' + (isDir ? '#/dung-thu?sp=' : '#/dat-lich-demo?sp=') + p.slug + '">' + cta + '</a></div></div>' +
           '<figure><img src="' + shot + '" alt="Minh họa ' + esc(p.name) + '"></figure>' + '</div></header>';
         var sub = '<nav class="subnav" aria-label="Mục của ' + esc(p.name) + '"><div class="wrap">' + tabs.map(function (t) {

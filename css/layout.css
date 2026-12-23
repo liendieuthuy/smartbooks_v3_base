@@ -82,3 +82,163 @@ body { font-size: 15px }
 .doclist + .job-pager { margin-top: 16px }
 
 .pd-points li::before { content: '-' }
+
+/* menu Tin tức dạng cây */
+.drop-sub .drop-fly { position: static; min-width: 0; margin: 2px 0 4px 18px; padding: 0 0 0 8px; border: 0; border-left: 2px solid var(--pr); border-radius: 0; box-shadow: none; background: none }
+.drop-fly a { font-size: 14px }
+
+/* ba cột footer dàn hết bề ngang, cột cuối chạm mép phải của menu */
+@media (min-width: 761px) { .ftr-cols { grid-template-columns: repeat(3, fit-content(400px)); justify-content: space-between } }
+
+/* đầu trang sản phẩm: chữ nổi bật, ảnh gọn */
+@media (min-width: 801px) { .pd-hero .pd-hero-in { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); min-height: 370px } .pd-hero figure { height: 300px } }
+.pd-hero h1 { width: fit-content; max-width: 100%; font-size: clamp(1.9rem, 3vw, 2.7rem); background: linear-gradient(90deg, #c2410c, var(--pr), var(--gr-d), #c2410c) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: pd-shine 8s linear infinite }
+@keyframes pd-shine { to { background-position: 150% 0 } }
+.pd-hero .pd-lead { font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.55; font-weight: 700; color: #9a3c0a; border-left: 5px solid var(--pr); padding-left: 16px }
+.pd-hero .pd-more { font-size: 1.1rem; line-height: 1.7; color: var(--gr-d); font-weight: 500; padding-left: 21px }
+.pd-hero .ph-acts { padding-left: 21px }
+@media (prefers-reduced-motion: reduce) { .pd-hero h1 { animation: none } }
+
+/* đầu trang chủ */
+.bs-h1-main { font-size: clamp(1.9rem, 3.3vw, 3.2rem); line-height: 1.22 }
+.bs-lead-ruled::before { content: ''; display: block; width: 56px; height: 4px; border-radius: 2px; background: var(--pr); margin-bottom: 22px }
+.btn-g { background: var(--white); border: 2px solid var(--gr-d); color: var(--gr-d) }
+.btn-g:hover { background: var(--gr-d); color: #fff; text-decoration: none }
+
+/* khung video luôn đúng tỉ lệ */
+.vbox { position: relative; aspect-ratio: 16 / 9 }
+.vbox iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0 }
+
+/* danh sách sản phẩm: logo bên trái, chữ bên phải */
+.prow-grid { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px }
+.prow { display: flex; gap: 16px; padding: 22px 20px; border: 1px solid var(--line); border-radius: var(--r); background: var(--white); color: var(--tx); text-decoration: none; transition: transform .2s, box-shadow .2s, border-color .2s }
+.prow[hidden] { display: none }
+.prow:hover, .prow:focus-visible { transform: scale(1.04); box-shadow: var(--sh2); border-color: var(--pr); text-decoration: none; position: relative; z-index: 1 }
+.prow-logo { position: relative; flex: none; width: 64px; height: 64px; border-radius: 14px; overflow: hidden; background: var(--c) }
+.prow-logo i { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 800; font-size: 17px; color: #fff }
+.prow-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--white) }
+.prow-b { display: flex; flex-direction: column; gap: 8px; min-width: 0 }
+.prow-b b { font-size: 1.08rem; line-height: 1.4 }
+.prow-b > span { color: var(--tx2); font-size: 14px; line-height: 1.6 }
+.prow-b em { margin-top: auto; font-style: normal; font-weight: 600; color: var(--pr) }
+@media (max-width: 1000px) { .prow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 640px) { .prow-grid { grid-template-columns: minmax(0, 1fr) } .prow:hover { transform: none } }
+.vthumb { position: absolute; inset: 0 }
+.vthumb img { width: 100%; height: 100%; object-fit: cover }
+.vthumb::after { content: '▶'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 44px; border-radius: 12px; background: #e11; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px }
+
+/* menu Tin tức: cây thụt lề, không đường kẻ */
+.drop-sub .drop-fly { border-left: 0; margin-left: 14px; padding-left: 0 }
+
+/* đầu trang sản phẩm: màu dịu, không vạch */
+.pd-hero h1 { background: none; color: #e9783a; animation: none }
+.pd-hero .pd-lead { border-left: 0; padding-left: 0; color: #c0652f; font-weight: 600; font-size: clamp(1.1rem, 1.45vw, 1.3rem); line-height: 1.6 }
+.pd-hero .pd-more { padding-left: 0; color: #517a64; font-weight: 400; font-size: 1.05rem }
+.pd-hero .ph-acts { padding-left: 0 }
+
+/* Giới thiệu: khối mở đầu căn trái */
+.ab .ab-intro { text-align: left }
+.ab .ab-intro p { max-width: 900px; margin: 0 }
+
+/* Liên hệ: một cỡ tiêu đề, một cỡ nội dung, các khối tách rõ */
+.ct-lead, .form-box h2, .contact-list b { font-size: 1.15rem !important; line-height: 1.5 }
+.contact-list { display: block }
+.contact-list li { padding: 18px 0; margin: 0; border-bottom: 1px solid #f1e6dd; align-items: flex-start }
+.contact-list li:first-child { padding-top: 0 }
+.contact-list li:last-child { border-bottom: 0 }
+.contact-list b { display: block; margin-bottom: 8px; color: #3f6b55; font-weight: 700 }
+.contact-list span:not(.ci), .contact-list dt, .contact-list dd { font-size: 15px; line-height: 1.8; color: #5b6673 }
+.contact-list a { color: #c0652f }
+.ct-mails { display: grid; grid-template-columns: 130px minmax(0, 1fr); row-gap: 6px; margin: 0 }
+.ct-mails dt, .ct-mails dd { margin: 0; overflow-wrap: anywhere }
+.contact-list .ftr-soc { gap: 10px }
+.contact-list .ftr-soc a { width: 32px; height: 32px; color: #fff }
+.contact-list .ftr-soc svg { width: 18px; height: 18px }
+@media (max-width: 480px) { .ct-mails { grid-template-columns: minmax(0, 1fr); row-gap: 0 } .ct-mails dd { margin-bottom: 8px } }
+
+/* mọi đoạn văn chạy hết bề ngang khung, thẳng mép với menu */
+.ft-about p, .ft-block > p, .ft-mod > p, .ft-dash, .pd-new ul, .ab .ab-intro p { max-width: none }
+/* trang ngắn: footer luôn nằm sát đáy màn hình */
+body { display: flex; flex-direction: column; min-height: 100vh }
+body > main { flex: 1 0 auto }
+
+/* đầu trang sản phẩm gọn lại */
+.pd-hero { padding: 14px 0 }
+.pd-hero h1 { margin-bottom: 8px }
+.pd-hero p { margin-bottom: 8px }
+@media (min-width: 801px) { .pd-hero .pd-hero-in { min-height: 250px } .pd-hero figure { height: 250px } }
+
+/* Liên hệ: gọn một màn hình, tông xanh dương nhẹ */
+.ct-page { --ct: #3a6ea5; --ct-bg: #f3f7fc; --ct-line: #dbe7f4 }
+.ct-page .ct-lead { color: var(--ct); margin-bottom: 14px }
+.ct-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: stretch }
+.ct-info { display: flex; flex-direction: column; gap: 10px }
+.ct-box { background: var(--ct-bg); border-radius: 14px; padding: 12px 18px }
+.ct-box:last-child { flex: 1 }
+.ct-box h2, .ct-page .form-box h2 { display: flex; align-items: center; gap: 8px; font-size: 1.05rem !important; color: var(--ct); margin: 0 0 6px }
+.ct-box h2 svg { width: 18px; height: 18px }
+.ct-box, .ct-box p, .ct-box li { font-size: 14.5px; line-height: 1.55; color: #55606e }
+.ct-page a:not(.btn):not([class^="ftr-soc"]) { color: var(--ct) }
+.ct-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px }
+.ct-row p { margin: 0 }
+.ct-box .ct-hot { font-size: 1.25rem; font-weight: 700 }
+.ct-page .ftr-soc { gap: 8px }
+.ct-page .ftr-soc a { width: 30px; height: 30px; color: #fff }
+.ct-page .ftr-soc svg { width: 17px; height: 17px }
+.ct-page .ct-mails { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; list-style: none; margin: 0; padding: 0 }
+.ct-mails span { display: block; font-size: 13px; color: #7a8594 }
+.ct-mails a { overflow-wrap: anywhere }
+.ct-off { margin: 0 0 8px }
+.ct-off:last-child { margin: 0 }
+.ct-off b { color: #3d4754 }
+.ct-off span { display: block }
+.ct-page .form-box { padding: 16px 20px; margin: 0; border-color: var(--ct-line) }
+.ct-page .form { gap: 8px 14px }
+.ct-page .form input { min-height: 38px; height: 38px }
+.ct-page .form textarea { min-height: 70px; height: 70px }
+.ct-page .btn-p { background: var(--ct); border-color: var(--ct) }
+@media (max-width: 860px) { .ct-grid { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 480px) { .ct-page .ct-mails { grid-template-columns: minmax(0, 1fr) } }
+
+/* ảnh minh họa không bị cắt mất phần dưới khi khung rộng */
+.pd-hero img[src*="eco/"] { object-position: center 70% }
+
+/* khung ảnh giữ tỉ lệ 16:9, sát mép phải: không cắt hình khi thu nhỏ trang */
+@media (min-width: 801px) { .pd-hero figure { aspect-ratio: 16 / 9; width: auto; max-width: 100%; justify-self: end } }
+
+
+/* Liên hệ: thẻ trắng viền vàng; tiêu đề một màu, nội dung một màu */
+.ct-page { --ct: #9a6400; --ct-tx: #374151; --ct-line: #f0d48a }
+.ct-page .ct-lead { color: var(--ct-tx) }
+.ct-box, .ct-page .form-box { background: #fff; border: 1px solid var(--ct-line); border-top: 4px solid #f2b705; box-shadow: 0 6px 18px rgba(120, 90, 0, .1) }
+.ct-box h2, .ct-page .form-box h2 { color: var(--ct) }
+.ct-box, .ct-box p, .ct-box li, .ct-box span, .ct-off b, .ct-page a:not(.btn):not([class^="ftr-soc"]) { color: var(--ct-tx) }
+.ct-page .ct-mails { grid-template-columns: minmax(0, 1fr); gap: 2px }
+.ct-mails span { display: inline; font-size: inherit }
+.ct-off p { margin: 0 }
+.ct-page .btn-p { background: var(--ct); border-color: var(--ct) }
+
+/* Liên hệ: màu xanh ngọc tươi, viền đều bốn cạnh; email 2 cột */
+.ct-page { --ct: #0b8fac; --ct-line: #8fd6e6 }
+.ct-box, .ct-page .form-box { border: 1.5px solid var(--ct-line); box-shadow: 0 4px 14px rgba(14, 159, 191, .1) }
+.ct-page .ct-mails { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px }
+.ct-mails span { display: block; font-size: 13px }
+.ct-page .btn-p { background: #0e9fbf; border-color: #0e9fbf }
+@media (max-width: 560px) { .ct-page .ct-mails { grid-template-columns: minmax(0, 1fr) } }
+
+/* email: 2 cột đọc từ trên xuống, nhãn và địa chỉ cùng một dòng */
+.ct-page .ct-mails { grid-template-columns: repeat(2, auto); grid-template-rows: repeat(3, auto); grid-auto-flow: column; justify-content: space-between; gap: 6px 12px }
+.ct-mails li { white-space: nowrap }
+.ct-mails span { display: inline; font-size: inherit }
+@media (min-width: 861px) and (max-width: 1180px), (max-width: 600px) { .ct-page .ct-mails { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row } .ct-mails li { white-space: normal } }
+/* form: tiêu đề, nút gửi, ghi chú căn giữa; nút phóng to thu nhỏ nhẹ */
+.ct-page .form-box h2 { justify-content: center; text-align: center }
+.ct-page .form-box .btn-p { display: flex; margin-inline: auto; justify-content: center; min-width: 200px; animation: ct-zoom 1.4s ease-in-out infinite }
+.ct-page .form-box .btn-p:hover, .ct-page .form-box .btn-p:focus-visible { animation-play-state: paused }
+.ct-page .form-box .btn-p ~ *, .ct-page .form-box form ~ p, .ct-page .form-box .note { text-align: center }
+.ct-page .form-box p { text-align: center }
+@keyframes ct-zoom { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.08) } }
+@media (prefers-reduced-motion: reduce) { .ct-page .form-box .btn-p { animation: none } }
+
+/* lề hai bên khoảng 2cm (76px) trên máy tính; 119px = phần trừ để tính cả thanh cuộn */
+@media (min-width: 1000px) { :root { --max: calc(100vw - 119px) } }
