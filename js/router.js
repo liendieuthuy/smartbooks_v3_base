@@ -150,6 +150,7 @@ function render() {
         else if (a[0] === 'tuyen-dung' && a.length === 1) { top = 'td'; html = pRecruit(); title = 'Tuyển dụng'; }
         else if (a[0] === 'dung-thu' && a.length === 1) { html = pTrial('trial', r.q); title = 'Đăng ký dùng thử'; }
         else if (a[0] === 'dat-lich-demo' && a.length === 1) { html = pTrial('demo', r.q); title = 'Đặt lịch demo'; }
+        else if ((a[0] === 'dang-nhap' || a[0] === 'dang-ky') && a.length === 1) { html = pAuth(a[0]); title = a[0] === 'dang-ky' ? 'Đăng ký' : 'Đăng nhập'; }
         else html = pNotFound();
         if (!title) title = 'Không tìm thấy trang';
         var slug = a[0] === 'san-pham' ? a[1] : '', sameProduct = !!slug && slug === lastProduct;
@@ -160,7 +161,7 @@ function render() {
         document.title = title + ' | SmartBooks';
         setActiveNav(top);
         document.body.classList.toggle('is-product', a[0] === 'san-pham' && a.length > 1 && !!P[a[1]]);
-        bindVideos(m); bindCalc(m); bindForms(m); bindSlider(m); bindCounters(m); bindCarousels(m);
+        bindVideos(m); bindCalc(m); bindForms(m); bindAuth(m); bindSlider(m); bindCounters(m); bindCarousels(m);
         var sel = $('#res-sp', m);
         if (sel) sel.addEventListener('change', function () { var t = sel.getAttribute('data-type'); location.hash = RES + (t ? '/' + t : '') + (sel.value ? '?sp=' + sel.value : ''); });
         if (!window.SB_noScroll) window.scrollTo({ top: y, behavior: 'instant' });
