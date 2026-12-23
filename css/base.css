@@ -1,0 +1,118 @@
+/* css/base.css */
+    :root {
+      --or: #FF8040;
+      --or-d: #ff8040;
+      --or-dd: #8F3509;
+      --or-t: #FFF3EB;
+      --or-t2: #FFE4D3;
+      --gr: #008000;
+      --gr-d: #006400;
+      --gr-t: #EAF6EA;
+      --ink: #1D2733;
+      --ink2: #3E4C59;
+      --mut: #52606D;
+      --line: #E3E7EC;
+      --bg2: #F6F7F9;
+      --bg3: #EEF1F4;
+      --tx: var(--ink);
+      --tx2: var(--mut);
+      --pr: var(--or);
+      --white: #fff;
+      --r: 14px;
+      --r-s: 10px;
+      --sh: 0 1px 2px rgba(16, 24, 40, .06), 0 6px 20px rgba(16, 24, 40, .06);
+      --sh2: 0 12px 40px rgba(16, 24, 40, .14);
+      --max: 1240px;
+      --f: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+    * {
+      box-sizing: border-box
+    }
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%
+    }
+    body {
+      margin: 0;
+      font-family: var(--f);
+      color: var(--ink);
+      background: #fff;
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: hidden
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block
+    }
+    a {
+      color: var(--or-d);
+      text-decoration: none
+    }
+    a:hover {
+      text-decoration: underline
+    }
+    :focus-visible {
+      outline: 3px solid var(--gr);
+      outline-offset: 2px;
+      border-radius: 4px
+    }
+    h1,
+    h2,
+    h3,
+    h4 {
+      line-height: 1.25;
+      margin: 0 0 .4em;
+      color: var(--ink);
+      font-weight: 700;
+      letter-spacing: -.01em
+    }
+    h1 {
+      font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3rem)
+    }
+    h2 {
+      font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.15rem)
+    }
+    h3 {
+      font-size: 1.2rem
+    }
+    h4 {
+      font-size: 1.02rem
+    }
+    p {
+      margin: 0 0 .8em
+    }
+    ul,
+    ol {
+      margin: 0 0 .8em;
+      padding-left: 1.2em
+    }
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap
+    }
+    a.card {
+      color: inherit;
+      text-decoration: none;
+      display: block
+    }
+    a.card:hover {
+      box-shadow: var(--sh);
+      transform: translateY(-2px);
+      border-color: #D3D9E0
+    }
+    /* Giải thưởng */
+    a.award {
+      text-decoration: none !important;
+      color: inherit;
+      transition: transform .2s, box-shadow .2s
+    }
+    a.award:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--sh)
+    }

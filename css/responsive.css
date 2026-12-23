@@ -1,0 +1,394 @@
+/* css/responsive.css */
+    @media (max-width:760px) {
+      .steps3 {
+        flex-direction: column
+      }
+
+      .steps3 div:not(:last-child) {
+        margin: 0 0 22px
+      }
+
+      .steps3 div:not(:last-child)::after {
+        right: auto;
+        left: 50%;
+        top: auto;
+        bottom: -22px;
+        width: 1px;
+        height: 22px
+      }
+
+      .steps3 div:not(:last-child)::before {
+        right: auto;
+        left: 50%;
+        top: auto;
+        bottom: -14px;
+        transform: translateX(-50%) rotate(135deg)
+      }
+    }
+    @media (max-width:1000px) {
+      .mod {
+        grid-template-columns: 1fr
+      }
+    }
+    @media (max-width:620px) {
+      .mod-grid {
+        grid-template-columns: 1fr
+      }
+    }
+    @media (max-width:860px) {
+      .ftr-off-g {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+    @media (max-width:560px) {
+      .ftr-off-g {
+        grid-template-columns: 1fr
+      }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important;
+        scroll-behavior: auto !important
+      }
+    }
+    @media (max-width:1100px) {
+      .mainnav {
+        display: none
+      }
+    }
+    @media (max-width:860px) {
+      .split-form {
+        grid-template-columns: 1fr
+      }
+    }
+    @media (max-width:400px) {
+      .logo img {
+        height: 19px
+      }
+    }
+    @media (max-width:1000px) {
+      .subnav .sn-desc {
+        display: none
+      }
+    }
+    @media (max-width:860px) {
+      .prod-hero {
+        grid-template-columns: 1fr
+      }
+
+      .ph-shot {
+        display: none
+      }
+    }
+    @media (max-width:860px) {
+      .cap-head {
+        grid-template-columns: 1fr
+      }
+
+      .cap-stats {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .cap-stats div:nth-child(2) {
+        border-right: 0
+      }
+
+      .cap-stats div:nth-child(-n+2) {
+        border-bottom: 1px solid var(--line)
+      }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .mq {
+        flex-wrap: wrap;
+        -webkit-mask-image: none;
+        mask-image: none;
+        padding: 8px 24px
+      }
+
+      .mq-t {
+        animation: none;
+        flex-wrap: wrap
+      }
+
+      .mq-t[aria-hidden] {
+        display: none
+      }
+    }
+    @media (max-width:860px) {
+      .awrow {
+        grid-template-columns: 1fr
+      }
+
+      .awrow.rev .awrow-i {
+        order: 0
+      }
+
+      .awrow-i {
+        min-height: 0
+      }
+    }
+    @media (hover:none) {
+      .hs-btn {
+        display: none
+      }
+    }
+    @media (max-width:760px) {
+      .hs {
+        width: calc(100% - 32px);
+        margin: 12px auto 0;
+        height: auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column
+      }
+
+      .hs-track {
+        position: relative;
+        inset: auto;
+        height: 220px
+      }
+
+      .hs-s {
+        position: absolute
+      }
+
+      .hs-c {
+        position: static;
+        width: auto;
+        margin: 0;
+        border-radius: 0 0 0 0;
+        box-shadow: none;
+        border-left: 0;
+        border-top: 4px solid var(--or);
+        padding: 16px 18px;
+        background: #fff
+      }
+
+      .hs-s {
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch
+      }
+
+      .hs-shot img {
+        width: 90%;
+        right: 5%
+      }
+    }
+    @media (max-width:860px) {
+      .feat-pf {
+        grid-template-columns: 1fr;
+        padding: 22px
+      }
+    }
+    @media (max-width:1100px) {
+      .cap-steps {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+    @media (max-width:860px) {
+      .aw-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .aw-grid .award,
+      .aw-grid .award:nth-child(-n+2) {
+        grid-column: span 1
+      }
+    }
+    @media (max-width:600px) {
+
+      .cap-steps,
+      .aw-grid {
+        grid-template-columns: 1fr
+      }
+    }
+    @media (max-width:600px) {
+      .pager-row {
+        justify-content: center
+      }
+    }
+    @media (max-width:760px) {
+      .hs {
+        height: auto
+      }
+
+      .hs-track {
+        position: relative;
+        inset: auto;
+        display: grid;
+        height: auto
+      }
+
+      .hs-s {
+        position: relative;
+        inset: auto;
+        grid-area: 1/1;
+        display: block
+      }
+
+      .hs-s img,
+      .hs-ph {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: auto;
+        height: 210px;
+        width: 100%;
+        inset: 0 0 auto 0
+      }
+
+      .hs-shot img {
+        inset: 10px 5% auto 5%;
+        height: 190px;
+        width: 90%;
+        object-fit: contain
+      }
+
+      .hs-c {
+        position: relative;
+        margin-top: 210px;
+        width: auto;
+        left: auto;
+        bottom: auto;
+        padding: 16px 18px;
+        grid-template-columns: 1fr;
+        grid-template-areas: "title" "desc" "btn";
+        row-gap: 8px
+      }
+
+      .hs-c h2 {
+        color: var(--ink);
+        text-shadow: none
+      }
+
+      .hs-c p {
+        color: var(--ink2);
+        text-shadow: none;
+        margin-bottom: 4px
+      }
+
+      .hs-c .btn {
+        justify-self: start
+      }
+    }
+    @media (max-width:860px) {
+      .eco-slide {
+        flex: 0 0 calc(50% - 7px)
+      }
+    }
+    @media (max-width:540px) {
+      .eco-slide {
+        flex: 0 0 100%
+      }
+    }
+    @media (max-width:900px) {
+      .bs-hero-in {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-top: 38px;
+        padding-bottom: 34px
+      }
+    }
+    @media (max-width:720px) {
+      .sec {
+        padding: 22px 0
+      }
+    }
+    @media (max-width:980px) {
+      .bs-pgrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+    @media (max-width:560px) {
+      .bs-pgrid {
+        grid-template-columns: 1fr
+      }
+    }
+    @media (max-width:860px) {
+
+      .bs-pcard-more {
+        max-height: none;
+        opacity: 1;
+        margin-top: 14px
+      }
+    }
+    @media (max-width:640px) {
+      .bs-figs {
+        grid-template-columns: 1fr
+      }
+
+      .bs-fig {
+        border-right: 0;
+        border-bottom: 1px solid var(--line)
+      }
+
+      .bs-fig:last-child {
+        border-bottom: 0
+      }
+    }
+    @media (max-width:860px) {
+      .bs-orgs {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+    @media (max-width:520px) {
+      .bs-orgs {
+        grid-template-columns: 1fr
+      }
+    }
+    @media (max-width:640px) {
+      .sol-statrow .stat-box {
+        flex: 1 1 calc(50% - 7px);
+        padding: 11px 14px
+      }
+    }
+    @media (max-width:980px) {
+      .sol-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+    @media (max-width:620px) {
+      .sol-grid {
+        grid-template-columns: 1fr
+      }
+    }
+    @media (max-width:860px) {
+      .sol-flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+    @media (max-width:520px) {
+      .sol-flow {
+        grid-template-columns: 1fr
+      }
+    }
+    @media (max-width:860px) {
+      .press-grid {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+    @media (max-width:540px) {
+      .press-grid {
+        grid-template-columns: 1fr
+      }
+    }
+    @media (max-width:860px) {
+      .aw-slide {
+        flex: 0 0 calc(50% - 7px)
+      }
+    }
+    @media (max-width:540px) {
+      .aw-slide {
+        flex: 0 0 100%
+      }
+    }
+    @media (max-width:980px) {
+      .ftr-g {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+    @media (max-width: 800px) { .ab-split, .ab-two { grid-template-columns: 1fr } .ab-split.rev > div:first-child { order: 0 } .ab-yrs > div { grid-template-columns: 1fr } }
+    @media (max-width: 700px) { .ab-stats { grid-template-columns: 1fr 1fr } }
+    @media (max-width: 700px) { .jt-row { grid-template-columns: 1fr } .jt-head { display: none } .jd-meta { grid-template-columns: 1fr 1fr } }

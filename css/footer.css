@@ -1,0 +1,119 @@
+/* css/footer.css */
+    /* Footer */
+    .ftr {
+      background: #16202B;
+      color: #C5CED8;
+      padding: 60px 0 26px;
+      margin-top: 0
+    }
+    .ftr a {
+      color: #E3E8EE
+    }
+    .ftr-g {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 28px
+    }
+    .ftr-offices {
+      border-top: 1px solid var(--line);
+      margin-top: 28px;
+      padding-top: 24px
+    }
+    .ftr h3 {
+      color: #fff;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 14px
+    }
+    .ftr ul {
+      list-style: none;
+      padding: 0;
+      margin: 0
+    }
+    .ftr li {
+      margin: 0 0 6px;
+      font-size: 14.5px
+    }
+    .ftr .flogo {
+      display: inline-block;
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px
+    }
+    .ftr .flogo img {
+      height: 20px
+    }
+    .ftr p {
+      font-size: 14.5px
+    }
+    .ftr-b {
+      border-top: 1px solid var(--line);
+      margin-top: 36px;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: #A9B4C0
+    }
+    /* footer sáng */
+    .ftr {
+      background: #FFF7F1;
+      color: var(--ink2);
+      border-top: 4px solid var(--or);
+      padding: 40px 0 18px
+    }
+    .ftr a {
+      color: var(--ink)
+    }
+    .ftr a:hover {
+      color: var(--or-d)
+    }
+    .ftr h3 {
+      color: var(--ink)
+    }
+    .ftr .flogo {
+      border: 1px solid var(--line);
+      padding: 10px 14px
+    }
+    .ftr .flogo {
+      background: transparent;
+      border: 0;
+      padding: 0
+    }
+    .ftr-b {
+      border-top: 1px solid #F0D9CB;
+      color: var(--ink2)
+    }
+    /* ===== Footer ===== */
+    .ftr {
+      padding: 20px 0 8px
+    }
+    .ftr h3 {
+      font-size: 14px;
+      margin-bottom: 10px
+    }
+    .ftr ul {
+      gap: 6px
+    }
+    .ftr-b { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 0; padding: 10px 0 10px; font-size: 13px; color: var(--tx2) }
+    .ftr-soc { display: flex; gap: 10px }
+    .ftr-soc a { width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; text-decoration: none }
+    .ftr-soc svg { width: 22px; height: 22px }
+    .ftr-soc-zalo { background: #0068FF }
+    .ftr-soc-facebook { background: #1877F2 }
+    .ftr-soc-youtube { background: #FF0000 }
+    .ftr-soc-tiktok { background: #010101 }
+    .ftr-soc a:hover { opacity: .85 }
+    .ftr-logo { padding: 8px 0 2px; border-bottom: 0 }
+    .ftr-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 40px; align-items: start; padding: 0 0 10px }
+    .ftr-col b { display: block; margin: 0 0 6px; font-size: 14px; line-height: 1.6; color: var(--tx) }
+    .ftr-col p { margin: 0 0 4px; font-size: 14px; line-height: 1.6; color: var(--tx2) }
+    .ftr-col span { color: var(--tx); font-weight: 600 }
+    .ftr .ftr-col a { display: inline; padding: 0; font-size: 14px; color: var(--tx2); text-decoration: none }
+    .ftr .ftr-col a:hover { color: var(--pr) }
+    .ftr-b { border-top: 0 }
+    @media (max-width: 760px) { .ftr-cols { grid-template-columns: 1fr } }

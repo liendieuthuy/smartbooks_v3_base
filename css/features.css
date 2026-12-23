@@ -1,0 +1,89 @@
+/* css/features.css — tab Tính năng của trang sản phẩm */
+.ft { text-align: left }
+.ft h2 { font-size: 1.5rem; line-height: 1.4; margin: 0 0 10px }
+.ft h3 { font-size: 1.15rem; margin: 0 0 6px }
+.ft p { color: var(--tx2); margin: 0 }
+.ft svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto }
+.ft .ft-dia, .ft .ft-shot { margin-top: 20px; text-align: left }
+.ft-block { padding-top: 44px }
+.ft-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px }
+.ft-tags span { border: 1px solid var(--gr-d); color: var(--gr-d); border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 600 }
+
+
+.ft-shot { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--sh) }
+.ft-shot img { display: block; width: 100%; height: auto }
+.ft-dia { background: linear-gradient(135deg, #fff6ef, #f1f8f1); border-radius: 16px; padding: 28px 22px; min-width: 0 }
+
+/* quy trình */
+.ft-flow { display: flex; justify-content: center; align-items: stretch }
+.ft-flow span { background: var(--white); border: 1.5px solid var(--pr); border-radius: 12px; padding: 12px 6px; font-weight: 700; font-size: 13px; text-align: center; flex: 1 1 0; min-width: 0; max-width: 150px; display: flex; align-items: center; justify-content: center; transition: transform .2s, box-shadow .2s }
+.ft-flow span:nth-of-type(even) { border-color: var(--gr-d) }
+.ft-flow span:hover { transform: translateY(-3px); box-shadow: var(--sh) }
+.ft-flow i { position: relative; flex: 0 0 14px; align-self: center; height: 2px; background: #c9b7aa }
+.ft-flow i::after { content: ''; position: absolute; right: 0; top: -3px; border: 4px solid transparent; border-left: 6px solid #c9b7aa; border-right: 0 }
+/* trung tâm và thành phần */
+.ft-hub { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.ft-hub > b { grid-column: 1 / -1; justify-self: center; background: var(--pr); color: #fff; border-radius: 999px; padding: 10px 26px; margin-bottom: 8px }
+.ft-hub > div, .ft-hub > a { display: flex; align-items: center; gap: 12px; background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--gr-d); border-radius: 12px; padding: 14px; color: var(--tx); font-weight: 600; font-size: 14px }
+.ft-hub > a { border-top-color: var(--pr); color: #b4470f }
+.ft-hub svg { color: var(--pr) }
+/* nhiều nguồn về một đầu mối */
+.ft-merge { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); align-items: center; gap: 8px }
+.ft-merge > div { display: grid; gap: 10px }
+.ft-merge span { background: var(--white); border: 1.5px solid var(--gr-d); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 600; text-align: center }
+.ft-merge i { height: 2px; background: var(--pr); position: relative }
+.ft-merge i::after { content: ''; position: absolute; right: 0; top: -5px; border: 6px solid transparent; border-left: 9px solid var(--pr); border-right: 0 }
+.ft-merge p { margin: 0; background: var(--pr); color: #fff; border-radius: 16px; padding: 22px 14px; text-align: center }
+.ft-merge p b, .ft-merge p small { display: block }
+/* các lớp */
+.ft-layers { display: grid; gap: 8px }
+.ft-layers div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; background: var(--white); border-left: 5px solid var(--pr); border-radius: 10px; padding: 11px 16px; font-size: 14px }
+.ft-layers div:nth-child(even) { border-left-color: var(--gr-d) }
+.ft-layers span { color: var(--tx2) }
+/* mốc thời gian */
+.ft-time { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr) }
+.ft-time div { position: relative; text-align: center; padding: 26px 6px 0; border-top: 0 }
+.ft-time div::before { content: ''; position: absolute; top: 7px; left: 0; right: 0; height: 2px; background: #e3cfc0 }
+.ft-time div::after { content: ''; position: absolute; top: 1px; left: calc(50% - 7px); width: 14px; height: 14px; border-radius: 50%; background: var(--pr) }
+.ft-time b, .ft-time span { display: block; font-size: 14px }
+.ft-time span { color: var(--tx2) }
+
+@media (max-width: 560px) {
+  .ft-hub, .ft-merge { grid-template-columns: minmax(0, 1fr) }
+  .ft-merge i { width: 2px; height: 22px; justify-self: center }
+  .ft-merge i::after { top: auto; bottom: 0; right: -5px; border: 6px solid transparent; border-top: 9px solid var(--pr); border-bottom: 0 }
+  .ft-flow { flex-direction: column }
+  .ft-flow span { flex: none; max-width: none; width: 100%; box-sizing: border-box }
+  .ft-flow i { flex: none; width: 2px; height: 14px }
+  .ft-flow i::after { top: auto; bottom: 0; right: -3px; border: 4px solid transparent; border-top: 6px solid #c9b7aa; border-bottom: 0 }
+  .ft-time { grid-auto-flow: row; gap: 12px }
+  .ft-time div { padding: 0 0 0 26px; text-align: left }
+  .ft-time div::before { display: none }
+  .ft-time div::after { left: 0; top: 4px }
+}
+
+/* rộng bằng menu, giãn cách gọn, không tiêu đề mục */
+.ft { max-width: none }
+.ft h2 { margin-bottom: 6px }
+.ft h3 { margin-bottom: 2px }
+.ft .ft-dia, .ft .ft-shot { margin-top: 12px }
+.ft-dia { padding: 16px }
+.ft-block { padding-top: 24px }
+.ft-tags { display: inline; margin: 0 }
+.ft-tags span { display: inline-block; margin: 0 0 0 4px; padding: 1px 10px }
+.ft .ft-mod .ft-shot { max-width: 860px; margin-inline: auto }
+.ft-hub > b { margin-bottom: 0 }
+@media (min-width: 901px) { .ft-hub { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+
+
+
+/* căn trái toàn bộ, ý nghiệp vụ dùng gạch ngang */
+.ft { text-align: left; max-width: none }
+.ft-about p { line-height: 1.75; max-width: 1080px; margin-top: 8px }
+.ft-mod { padding-top: 34px }
+.ft-mod h2 { color: #b4470f; margin-bottom: 8px }
+.ft-mod > p { max-width: 1080px }
+.ft-dash, .pd-new ul { list-style: none; margin: 14px 0 0; padding: 0; max-width: 1080px }
+.ft-dash li, .pd-new li { position: relative; padding-left: 18px; line-height: 1.7; margin-top: 8px }
+.ft-dash li::before, .pd-new li::before { content: '-'; position: absolute; left: 2px; color: var(--pr); font-weight: 700 }
+.ft-dash .ft-seq { display: block; font-size: 13.5px; font-weight: 600; color: var(--gr-d) }
