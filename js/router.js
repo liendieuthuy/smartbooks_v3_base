@@ -148,7 +148,7 @@ function render() {
         else if (a[0] === 'lien-he' && a.length === 1) { top = 'lh'; html = pContact(); title = 'Liên hệ'; }
         else if (a[0] === 'tuyen-dung' && a.length === 2) { top = 'td'; html = pRecruitDetail(a[1]); title = 'Tuyển dụng'; }
         else if (a[0] === 'tuyen-dung' && a.length === 1) { top = 'td'; html = pRecruit(); title = 'Tuyển dụng'; }
-        else if (a[0] === 'dung-thu' && a.length === 1) { html = pTrial('trial', r.q); title = 'Đăng ký dùng thử'; }
+        else if (a[0] === 'dung-thu' && a.length === 1) { html = pTrial('trial', r.q); title = 'Đặt lịch demo'; }
         else if (a[0] === 'dat-lich-demo' && a.length === 1) { html = pTrial('demo', r.q); title = 'Đặt lịch demo'; }
         else if ((a[0] === 'dang-nhap' || a[0] === 'dang-ky') && a.length === 1) { html = pAuth(a[0]); title = a[0] === 'dang-ky' ? 'Đăng ký' : 'Đăng nhập'; }
         else html = pNotFound();

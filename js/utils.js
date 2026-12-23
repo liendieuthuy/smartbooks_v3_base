@@ -48,7 +48,7 @@ var mono = function (p) {
 function ctaBand(title, text, sp) {
         var q = sp ? '?sp=' + sp : '';
         return '<section class="sec-s"><div class="wrap"><div class="cta-band"><div><h2>' + esc(title) + '</h2><p>' + esc(text) + '</p></div>' +
-          '<div class="acts"><a class="btn btn-p" href="#/dung-thu' + q + '">Đăng ký dùng thử</a><a class="btn btn-o" href="#/dat-lich-demo' + q + '">Đặt lịch demo</a></div></div></div></section>';
+          '<div class="acts"><a class="btn btn-p" href="#/dat-lich-demo' + q + (q ? '&amp;' : '?') + 'hinh-thuc=dung-thu">Đăng ký dùng thử</a><a class="btn btn-o" href="#/dat-lich-demo' + q + '">Đặt lịch demo</a></div></div></div></section>';
       }
 
 function pageHead(crumbs, title, lead, extra) {

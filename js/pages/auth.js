@@ -15,7 +15,7 @@ function pAuth(mode) {
       '<p class="au-forgot"><a href="#/lien-he">Quên mật khẩu?</a></p>';
   return '<section class="au-sec"><div class="wrap"><div class="au">' +
     '<aside class="au-side"><h2>Tài khoản SmartBooks</h2><p>Dành cho khách hàng đang sử dụng hoặc muốn dùng thử phần mềm của SmartBooks.</p>' +
-    '<ul><li><a href="#/dung-thu">Đăng ký dùng thử phần mềm</a></li><li><a href="#/dat-lich-demo">Đặt lịch demo</a></li><li><a href="#/tin-tuc-tai-lieu/tai-lieu">Xem tài liệu hướng dẫn</a></li></ul>' +
+    '<ul><li><a href="#/dat-lich-demo?hinh-thuc=dung-thu">Đăng ký dùng thử phần mềm</a></li><li><a href="#/dat-lich-demo">Đặt lịch demo</a></li><li><a href="#/tin-tuc-tai-lieu/tai-lieu">Xem tài liệu hướng dẫn</a></li></ul>' +
     '<p>Tổng đài hỗ trợ: <a href="tel:19001821">' + SITE.hotline + '</a></p></aside>' +
     '<div class="au-main"><nav class="au-tabs" aria-label="Tài khoản">' + tab('dang-nhap', 'Đăng nhập', !reg) + tab('dang-ky', 'Đăng ký', reg) + '</nav>' +
     '<h1 class="sr">' + (reg ? 'Đăng ký tài khoản' : 'Đăng nhập') + '</h1>' +

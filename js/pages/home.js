@@ -43,7 +43,7 @@ function pHome() {
           '<div class="bs-hero-l">' +
           '<h1 class="bs-h1 bs-h1-main">Giải pháp số cho <span style="color:var(--pr)">tài chính công, đầu tư công</span> và <span style="color:#008000">kế toán</span></h1>' +
           '<p class="bs-lead bs-lead-ruled">SmartBooks phát triển hệ sinh thái phần mềm quản lý tài chính công, quản lý dự án đầu tư công và kế toán cho cơ quan nhà nước, đơn vị hành chính sự nghiệp và doanh nghiệp.</p>' +
-          '<div class="bs-cta"><a class="btn btn-p" href="#/dung-thu">Đăng ký dùng thử</a>' +
+          '<div class="bs-cta"><a class="btn btn-p" href="#/dat-lich-demo?hinh-thuc=dung-thu">Đăng ký dùng thử</a>' +
           '<a class="btn btn-g" href="#/san-pham">Xem sản phẩm</a></div>' +
           '</div>' +
           '<div class="bs-hero-r"><div class="bs-shot"><div class="bs-shot-bar"><i class="bs-dot" data-i="0" style="cursor:pointer;background:var(--or-d)"></i><i class="bs-dot" data-i="1" style="cursor:pointer;background:#CBD5E1"></i><i class="bs-dot" data-i="2" style="cursor:pointer;background:#CBD5E1"></i><span id="bsShotLbl">PFMIS Đầu tư công</span></div>' +

@@ -14,13 +14,12 @@ function okBox() {
       }
 
 function pTrial(mode, q) {
-        var demo = mode === 'demo';
+        /* Một trang đăng ký duy nhất: dùng thử, demo và báo giá chỉ khác ô "Hình thức" được chọn sẵn */
         var sp = q.sp && P[q.sp] ? q.sp : '';
-        var hinh = q['hinh-thuc'] === 'bao-gia' ? 'bao-gia' : (demo ? 'demo' : 'dung-thu');
+        var hinh = ['dung-thu', 'demo', 'bao-gia'].indexOf(q['hinh-thuc']) > -1 ? q['hinh-thuc'] : (mode === 'trial' ? 'dung-thu' : 'demo');
         var opts = '<option value="">— Chọn sản phẩm —</option>' + GROUPS.map(function (g) { return '<optgroup label="' + esc(g.name) + '">' + PRODUCTS.filter(function (p) { return p.group === g.id; }).map(function (p) { return '<option value="' + p.slug + '"' + (sp === p.slug ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</optgroup>'; }).join('');
-        var title = demo ? 'Đặt lịch demo' : 'Đăng ký dùng thử';
-        return (demo ? '<h1 class="sr">' + title + '</h1>' : pageHead([[title]], title, demo ? 'Chọn sản phẩm và thời gian mong muốn, SmartBooks sẽ liên hệ xác nhận lịch demo.' : 'Điền thông tin, SmartBooks sẽ liên hệ xác nhận nhu cầu và cấp tài khoản dùng thử hoặc demo sản phẩm.')) +
-          '<section class="sec-s"><div class="wrap trial-wrap"><div class="form-box"><form id="f-trial" class="form" novalidate data-kind="' + (demo ? 'demo' : 'trial') + '">' +
+        return '<h1 class="sr">Đặt lịch demo</h1>' +
+          '<section class="sec-s"><div class="wrap trial-wrap"><div class="form-box"><form id="f-trial" class="form" novalidate data-kind="trial">' +
           fld('t-prod', 'Sản phẩm quan tâm', true, 'select', opts) +
           '<div class="fld full"><span style="display:block;font-weight:600;font-size:14.5px;margin-bottom:6px" id="t-mode-l">Hình thức mong muốn</span><div class="seg" role="radiogroup" aria-labelledby="t-mode-l">' +
           [['dung-thu', 'Dùng thử trực tuyến'], ['demo', 'Demo'], ['bao-gia', 'Nhận báo giá']].map(function (o) { return '<label><input type="radio" name="t-mode" value="' + o[0] + '"' + (hinh === o[0] ? ' checked' : '') + '> ' + o[1] + '</label>'; }).join('') + '</div></div>' +
@@ -28,9 +27,9 @@ function pTrial(mode, q) {
           fld('t-org', 'Tên đơn vị', true, 'text', ' autocomplete="organization"') + '<div class="fld"><label for="t-prov">Tỉnh/Thành phố</label><input id="t-prov" name="t-prov" type="text" autocomplete="address-level1"></div>' +
           fld('t-phone', 'Số điện thoại', true, 'tel', ' autocomplete="tel"') + fld('t-email', 'Email', true, 'email', ' autocomplete="email"') +
           '<div class="fld"><label for="t-users">Số người sử dụng dự kiến</label><input id="t-users" name="t-users" type="number" min="1" inputmode="numeric"></div>' +
-          '<div class="fld" data-demo-only' + (demo || hinh === 'demo' ? '' : ' hidden') + '><label for="t-date">Thời gian mong muốn</label><input id="t-date" name="t-date" type="date"></div>' +
+          '<div class="fld"><label for="t-date">Thời gian mong muốn</label><input id="t-date" name="t-date" type="date"></div>' +
           '<div class="fld full"><label for="t-msg">Nội dung cần tư vấn</label><textarea id="t-msg" name="t-msg"></textarea></div>' +
-          '<div class="full"><button class="btn btn-p" type="submit">' + (demo ? 'Gửi yêu cầu đặt lịch' : 'Gửi yêu cầu dùng thử') + '</button><p class="muted" style="font-size:13.5px;margin:10px 0 0">Thông tin được soạn thành email gửi tới ' + SITE.email + '.</p></div></form>' + okBox() + '</div>' +
+          '<div class="full"><button class="btn btn-p" type="submit">' + 'Gửi yêu cầu' + '</button><p class="muted" style="font-size:13.5px;margin:10px 0 0">Thông tin được soạn thành email gửi tới ' + SITE.email + '.</p></div></form>' + okBox() + '</div>' +
           '</div></section>';
       }
 
@@ -40,7 +39,6 @@ var RX_MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, RX_TEL = /^[0-9+().\s-]{8,20}$/;
 function bindForms(root) {
         $$('form[data-kind]', root).forEach(function (f) {
           var box = f.parentNode, ok = $('.ok', box);
-          $$('input[name=t-mode]', f).forEach(function (r) { r.addEventListener('change', function () { var d = $('[data-demo-only]', f); if (d) d.hidden = !(f.getAttribute('data-kind') === 'demo' || r.value === 'demo'); }); });
           $$('input,select,textarea', f).forEach(function (el) { el.addEventListener('input', function () { var w = el.closest('.fld'); if (w && w.classList.contains('bad')) validate(el); }); });
           f.addEventListener('submit', function (e) {
             e.preventDefault();
@@ -55,7 +53,7 @@ function bindForms(root) {
               var mode = (f.querySelector('input[name=t-mode]:checked') || {}).value || '';
               var ml = { 'dung-thu': 'Dùng thử trực tuyến', demo: 'Demo', 'bao-gia': 'Nhận báo giá' }[mode] || '';
               var pn = P[get('t-prod')] ? P[get('t-prod')].name : '';
-              subj = '[Website] ' + (f.getAttribute('data-kind') === 'demo' ? 'Đặt lịch demo' : 'Đăng ký dùng thử') + ' - ' + pn;
+              subj = '[Website] ' + ({ 'dung-thu': 'Đăng ký dùng thử', demo: 'Đặt lịch demo', 'bao-gia': 'Yêu cầu báo giá' }[mode] || 'Đăng ký tư vấn') + ' - ' + pn;
               lines = ['Sản phẩm: ' + pn, 'Hình thức: ' + ml, 'Họ và tên: ' + get('t-name'), 'Chức vụ: ' + get('t-pos'), 'Đơn vị: ' + get('t-org'), 'Tỉnh/Thành phố: ' + get('t-prov'), 'Điện thoại: ' + get('t-phone'), 'Email: ' + get('t-email'), 'Số người sử dụng dự kiến: ' + get('t-users'), 'Thời gian mong muốn: ' + get('t-date'), '', 'Nội dung: ' + get('t-msg')];
             }
             var href = 'mailto:' + SITE.email + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(lines.join('\n'));

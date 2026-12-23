@@ -6,12 +6,12 @@ function pricingHTML(p) {
         if (!isPriced(p.slug)) {
           return '<section class="blk"><div class="quote"><div><div class="qv">Liên hệ báo giá</div>' +
             '<p class="mb0">SmartBooks tư vấn phương án và báo giá theo nhu cầu, quy mô của từng đơn vị. Gọi tổng đài <a href="tel:19001821"><b>' + SITE.hotline + '</b></a> hoặc gửi yêu cầu.</p></div>' +
-            '<div style="display:grid;gap:10px"><a class="btn btn-p" href="#/dung-thu?sp=' + p.slug + '&amp;hinh-thuc=bao-gia">Yêu cầu báo giá</a><a class="btn btn-o" href="#/dung-thu?sp=' + p.slug + '">' + (p.badge === 'idea' ? 'Đăng ký tư vấn' : 'Đăng ký dùng thử') + '</a></div></div></section>';
+            '<div style="display:grid;gap:10px"><a class="btn btn-p" href="#/dat-lich-demo?sp=' + p.slug + '&amp;hinh-thuc=bao-gia">Yêu cầu báo giá</a><a class="btn btn-o" href="#/dat-lich-demo?sp=' + p.slug + '&amp;hinh-thuc=dung-thu">' + (p.badge === 'idea' ? 'Đăng ký tư vấn' : 'Đăng ký dùng thử') + '</a></div></div></section>';
         }
         return '<section class="blk"><p class="muted">Thuê bao dịch vụ theo năm · Tính phí theo số người sử dụng của đơn vị</p>' +
-          '<div class="price-grid"><div class="price"><span class="pk">Người dùng đầu tiên</span><div class="pv">' + fmt(PRICING.first) + '</div><div class="pu">/người/năm</div><ul><li>Áp dụng cho người dùng thứ nhất của đơn vị</li><li>Thanh toán theo năm</li></ul><a class="btn btn-p" href="#/dung-thu?sp=' + p.slug + '">Dùng thử ngay</a></div>' +
-          '<div class="price hl"><span class="pk">Từ người dùng thứ 2</span><div class="pv">' + fmt(PRICING.next) + '</div><div class="pu">/người/năm</div><ul><li>Bằng 50% giá người dùng đầu tiên</li><li>Áp dụng cho mỗi người dùng tăng thêm</li></ul><a class="btn btn-p" href="#/dung-thu?sp=' + p.slug + '">Dùng thử ngay</a></div>' +
-          '<div class="price"><span class="pk">Đơn vị quy mô lớn</span><div class="pv">Liên hệ</div><div class="pu">báo giá theo đơn vị</div><ul><li>Mức giá xây dựng theo nhu cầu, quy mô của từng đơn vị</li><li>Tổng đài: ' + SITE.hotline + '</li></ul><a class="btn btn-o" href="#/dung-thu?sp=' + p.slug + '&amp;hinh-thuc=bao-gia">Yêu cầu báo giá</a></div></div>' +
+          '<div class="price-grid"><div class="price"><span class="pk">Người dùng đầu tiên</span><div class="pv">' + fmt(PRICING.first) + '</div><div class="pu">/người/năm</div><ul><li>Áp dụng cho người dùng thứ nhất của đơn vị</li><li>Thanh toán theo năm</li></ul><a class="btn btn-p" href="#/dat-lich-demo?sp=' + p.slug + '&amp;hinh-thuc=dung-thu">Dùng thử ngay</a></div>' +
+          '<div class="price hl"><span class="pk">Từ người dùng thứ 2</span><div class="pv">' + fmt(PRICING.next) + '</div><div class="pu">/người/năm</div><ul><li>Bằng 50% giá người dùng đầu tiên</li><li>Áp dụng cho mỗi người dùng tăng thêm</li></ul><a class="btn btn-p" href="#/dat-lich-demo?sp=' + p.slug + '&amp;hinh-thuc=dung-thu">Dùng thử ngay</a></div>' +
+          '<div class="price"><span class="pk">Đơn vị quy mô lớn</span><div class="pv">Liên hệ</div><div class="pu">báo giá theo đơn vị</div><ul><li>Mức giá xây dựng theo nhu cầu, quy mô của từng đơn vị</li><li>Tổng đài: ' + SITE.hotline + '</li></ul><a class="btn btn-o" href="#/dat-lich-demo?sp=' + p.slug + '&amp;hinh-thuc=bao-gia">Yêu cầu báo giá</a></div></div>' +
           '<div class="calc" data-calc><div><h3>Ước tính chi phí thuê bao</h3><label for="calc-n" class="muted" style="display:block;margin-bottom:8px">Số người sử dụng</label>' +
           '<div class="stepper"><button type="button" data-d="-1" aria-label="Giảm số người sử dụng">−</button><input id="calc-n" type="number" min="1" max="999" value="3" inputmode="numeric"><button type="button" data-d="1" aria-label="Tăng số người sử dụng">+</button></div></div>' +
           '<div class="calc-out" aria-live="polite"><div><span>Người dùng đầu tiên</span><b data-o="a"></b></div><div><span data-o="lb"></span><b data-o="b"></b></div><div class="tot"><span>Tổng chi phí/năm</span><span data-o="t"></span></div></div></div></section>';
@@ -107,7 +107,7 @@ function pProduct(slug, tab) {
         var shot = productImg(p.slug, 's1');
         var hero = '<header class="pd-hero"><div class="wrap pd-hero-in"><div><h1>' + esc(p.name) + '</h1>' +
           heroText(HERO[p.slug]) +
-          '<div class="ph-acts"><a class="btn btn-p" href="' + (isDir ? '#/dung-thu?sp=' : '#/dat-lich-demo?sp=') + p.slug + '">' + cta + '</a></div></div>' +
+          '<div class="ph-acts"><a class="btn btn-p" href="' + '#/dat-lich-demo?sp=' + p.slug + (isDir ? '&amp;hinh-thuc=dung-thu' : '') + '">' + cta + '</a></div></div>' +
           '<figure><img src="' + shot + '" alt="Minh họa ' + esc(p.name) + '"></figure>' + '</div></header>';
         var sub = '<nav class="subnav" aria-label="Mục của ' + esc(p.name) + '"><div class="wrap">' + tabs.map(function (t) {
           return '<a href="#/san-pham/' + p.slug + (t[0] === 'tinh-nang' ? '' : '/' + t[0]) + '"' + (t[0] === tab ? ' aria-current="page"' : '') + '>' + t[1] + '</a>';
