@@ -22,7 +22,7 @@ function pAbout() {
 
   return '<h1 class="sr">Giới thiệu SmartBooks</h1><div class="wrap ab">' +
     '<header class="ab-intro"><h2>Giải pháp số cho tài chính công và đầu tư công</h2><p>Thành lập từ năm 2007, SmartBooks chuyên nghiên cứu, phát triển phần mềm kế toán, tài chính công và quản lý dự án đầu tư công cho doanh nghiệp, ban quản lý dự án và đơn vị hành chính sự nghiệp.</p></header>' +
-    '<div class="ab-nums">' + [['03', 3, 'Văn phòng'], ['19', 19, 'Năm kinh nghiệm'], ['4.000+', 4000, 'Đơn vị sử dụng'], ['34', 34, 'Tỉnh, thành phố']].map(function (s) { return '<div><b class="count-num" data-to="' + s[1] + '" data-disp="' + s[0] + '">' + s[0] + '</b><span>' + s[2] + '</span></div>'; }).join('') + '</div>' +
+    '<div class="bs-figs ab-figs">' + [['19', 19, ' năm', 'Kinh nghiệm'], ['4.000', 4000, '+', 'Đơn vị sử dụng'], ['34', 34, '', 'Tỉnh, thành phố']].map(function (s) { return '<div class="bs-fig"><span class="bs-fig-v"><b class="count-num" data-to="' + s[1] + '" data-disp="' + s[0] + '">' + s[0] + '</b>' + s[2] + '</span><span class="bs-fig-l">' + s[3] + '</span></div>'; }).join('') + '</div>' +
     sec('Sản phẩm nổi bật', '<div class="pl-grid">' + ['pfmis', 'pabmis', 'project-finance', 'anu-online'].map(function (slug) {
       var p = P[slug];
       return '<a class="pl-card" href="#/san-pham/' + slug + '"><span class="pl-img"><img src="' + productImg(slug, 's0') + '" alt="" loading="lazy"></span><span class="pl-b"><b>' + esc(p.name) + '</b><span>' + esc(p.short) + '</span><em>Xem chi tiết →</em></span></a>';

@@ -278,3 +278,29 @@ body > main { flex: 1 0 auto }
 /* trang đăng nhập: danh sách dùng dấu gạch thay chấm tròn */
 .au-side ul { list-style: none; padding-left: 0 }
 .au-side li::before { content: "- " }
+
+/* Sản phẩm: khối giới thiệu kiểu trang chủ, lưới 4 sản phẩm một dòng */
+.pl-intro h2.bs-h1 { margin-top: 0 }
+@media (min-width: 1180px) {
+  .prow-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
+  .prow { gap: 12px; padding: 18px 14px }
+  .prow-logo { width: 48px; height: 48px; border-radius: 12px }
+}
+.ab-figs { margin-top: 24px }
+
+/* Sản phẩm: đoạn giới thiệu cao bằng ảnh, chữ nổi bật */
+.pl-intro .pl-title { margin: 0 0 14px; font-size: clamp(1.45rem, 2.1vw, 2rem); line-height: 1.3; color: var(--tx) }
+.pl-intro .pl-title span { color: var(--pr) }
+.pl-intro .pl-lead { margin: 0; font-size: 16px; line-height: 1.75; color: #14532d; text-align: justify }
+@media (max-width: 640px) { .pl-intro .pl-lead { text-align: left } }
+/* chữ tỉ lệ theo bề rộng màn hình để luôn cao bằng ảnh */
+@media (min-width: 981px) {
+  .pl-intro .bs-hero-in { align-items: stretch }
+  .pl-intro .bs-hero-l { align-self: center }
+  .pl-intro .pl-title { font-size: clamp(1.35rem, 2.05vw, 3rem); margin-bottom: .5em }
+  .pl-intro .pl-lead { font-size: clamp(14px, 1.11vw, 26px); line-height: 1.7 }
+  .pl-intro .bs-hero-r { position: relative; min-height: 100% }
+  .pl-intro .bs-shot { height: 100% }
+  .pl-intro .bs-shot img { width: 100%; height: 100% !important; object-fit: cover; object-position: left top }
+}
+@media (min-width: 1600px) { .pl-intro .pl-lead { font-size: clamp(18px, 1.18vw, 30px); line-height: 1.9 } .pl-intro .pl-title { font-size: clamp(2rem, 2.2vw, 3.6rem) } }

@@ -166,6 +166,5 @@ function pHome() {
           });
           showShot(0);
         }, 0);
-        return hero + statsSec + band + products +
-          ctaBand('Bắt đầu với SmartBooks', 'Để lại thông tin, SmartBooks sẽ tư vấn sản phẩm và lộ trình phù hợp với đơn vị.');
+        return hero + statsSec + products;
       }

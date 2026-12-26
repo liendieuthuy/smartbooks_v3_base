@@ -31,34 +31,17 @@ var PCARD_IMG = {
 
 function productImg(slug, pfmisShot) { return slug === 'pfmis' ? IMG[pfmisShot] : PCARD_IMG[slug]; }
 
-var prodPage = 1, prodAll = false;
-
 function pProducts() {
-  prodPage = 1; prodAll = false;
-  var groups = '<select id="prod-group" class="select" aria-label="Lĩnh vực"><option value="">Tất cả lĩnh vực</option>' + GROUPS.map(function (g) { return '<option value="' + g.id + '">' + esc(g.name) + '</option>'; }).join('') + '</select>';
-  setTimeout(prodRender);
-  return '<h1 class="sr">Sản phẩm</h1><section class="sec-s"><div class="wrap">' + filterBar('prod-q', 'Tìm sản phẩm...', groups) + '<div class="prow-grid">' + productsOrdered().map(function (p) {
+  return '<h1 class="sr">Sản phẩm</h1><section class="bs-hero pl-intro"><div class="wrap bs-hero-in">' +
+    '<div class="bs-hero-l"><h2 class="pl-title">Đồng hành cùng đơn vị trong quản lý <span>tài chính công</span> và <span>đầu tư công</span></h2>' +
+    '<p class="pl-lead">Từ năm 2007, SmartBooks nghiên cứu và phát triển phần mềm phục vụ công tác tài chính, kế toán. Chúng tôi trân trọng giới thiệu tới Quý đơn vị hệ thống quản lý ngân sách, quản lý dự án đầu tư công và các phần mềm kế toán dành cho đơn vị hành chính sự nghiệp, ban quản lý dự án, doanh nghiệp nhỏ và vừa. Mỗi phần mềm được xây dựng bám sát quy trình nghiệp vụ, giúp cán bộ lập chứng từ, theo dõi nguồn vốn và tổng hợp báo cáo thuận tiện, chính xác.</p></div>' +
+    '<div class="bs-hero-r"><div class="bs-shot"><img src="assets/pfmis-dautucong.png" alt="Giao diện PFMIS Ecosystem" width="1000" height="452" style="display:block;width:100%;height:auto"></div></div>' +
+    '</div></section><section class="sec-s"><div class="wrap"><div class="prow-grid">' + productsOrdered().map(function (p) {
       return '<a class="prod-card prow" data-group="' + p.group + '" data-text="' + esc((p.name + ' ' + p.short).toLowerCase()) + '" href="#/san-pham/' + p.slug + '">' +
         '<span class="prow-logo" style="--c:' + p.color + '"><i>' + esc(p.mono) + '</i>' + (p.logo ? '<img src="' + p.logo + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>' +
         '<span class="prow-b"><b>' + esc(p.name) + '</b><span>' + esc(p.short) + '</span><em>Xem chi tiết →</em></span></a>';
-    }).join('') + '</div><p class="muted" id="prod-empty" hidden>Không có sản phẩm phù hợp.</p><nav class="job-pager" id="prod-pager" aria-label="Phân trang sản phẩm"></nav></div></section>';
+    }).join('') + '</div></div></section>';
 }
-
-function prodRender() {
-  if (!$('#prod-q')) return;
-  var q = $('#prod-q').value.trim().toLowerCase(), g = $('#prod-group').value;
-  prodPage = showPage($$('.prod-card'), function (c) { return c.getAttribute('data-text').indexOf(q) > -1 && (!g || c.getAttribute('data-group') === g); }, prodPage, prodAll, $('#prod-pager'), $('#prod-empty'));
-}
-function prodFilter(e) { if (e.type === 'change' && e.target.id === 'prod-q') return; if (e.target.id === 'prod-q' || e.target.id === 'prod-group') { prodPage = 1; prodAll = false; prodRender(); } }
-document.addEventListener('input', prodFilter);
-document.addEventListener('change', prodFilter);
-document.addEventListener('click', function (e) {
-  var nav = e.target.closest('#prod-pager'); if (!nav) return;
-  var b = e.target.closest('[data-page]');
-  if (b) prodPage = +b.getAttribute('data-page');
-  if (e.target.closest('[data-all]')) { $('#prod-q').value = ''; $('#prod-group').value = ''; prodAll = true; }
-  prodRender();
-});
 
 /* Đoạn giới thiệu ở đầu trang từng sản phẩm */
 var HERO = {
