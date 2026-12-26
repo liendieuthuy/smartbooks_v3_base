@@ -304,3 +304,6 @@ body > main { flex: 1 0 auto }
   .pl-intro .bs-shot img { width: 100%; height: 100% !important; object-fit: cover; object-position: left top }
 }
 @media (min-width: 1600px) { .pl-intro .pl-lead { font-size: clamp(18px, 1.18vw, 30px); line-height: 1.9 } .pl-intro .pl-title { font-size: clamp(2rem, 2.2vw, 3.6rem) } }
+/* 4 số liệu: một dòng trên máy tính, 2x2 trên màn hình nhỏ */
+.bs-figs { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+@media (max-width: 860px) { .bs-figs { grid-template-columns: repeat(2, minmax(0, 1fr)) } .bs-fig:nth-child(2) { border-right: 0 } .bs-fig:nth-child(-n+2) { border-bottom: 1px solid var(--line) } }

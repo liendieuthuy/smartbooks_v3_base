@@ -21,7 +21,7 @@ function heroSlider() {
           '<div class="hs-dots">' + SLIDES.map(function (s, i) { return '<button type="button" data-hs-go="' + i + '" aria-label="Đến trang ' + (i + 1) + '"' + (i ? '' : ' aria-current="true"') + '></button>'; }).join('') + '</div></section>';
       }
 
-var CUST_ROW1 = [['Văn phòng Chính phủ', 'bank'], ['Văn phòng Trung ương Đảng', 'bank'], ['Bộ Tài chính', 'bank'], ['Tổng cục Thuế', 'bank'], ['Bộ Nông nghiệp', 'bank'], ['Bộ Xây dựng', 'bank'], ['Đài Truyền hình Việt Nam', 'spark'], ['Bộ Y tế', 'bank'], ['Bộ Giao thông vận tải', 'bank']];
+var CUST_ROW1 = [['Văn phòng Chính phủ', 'bank'], ['Văn phòng Trung ương Đảng', 'bank'], ['Bộ Tài chính', 'bank'], ['Tổng cục Thuế', 'bank'], ['Bộ Nông nghiệp', 'bank'], ['Bộ Xây dựng', 'bank'], ['Đài Truyền hình Việt Nam', 'spark'], ['Bộ Ngoại giao', 'bank'], ['Ủy ban Dân tộc', 'bank'], ['Bộ Y tế', 'bank']];
 
 var CUST_ROW2 = ['Lai Châu', 'Thái Nguyên', 'Bắc Kạn', 'Hà Giang', 'Gia Lai', 'Khánh Hòa', 'Vĩnh Phúc', 'Hòa Bình', 'Bắc Ninh', 'Hà Tĩnh', 'Nghệ An', 'Đà Nẵng', 'Kiên Giang', 'Cà Mau'];
 
@@ -108,7 +108,8 @@ function pHome() {
         var STATS = [
           { num: 19, disp: '19', suf: ' năm', lbl: 'Kinh nghiệm' },
           { num: 4000, disp: '4.000', suf: '+', lbl: 'Đơn vị sử dụng' },
-          { num: 34, disp: '34', suf: '', lbl: 'Tỉnh, thành phố' }
+          { num: 34, disp: '34', suf: '', lbl: 'Tỉnh, thành phố' },
+          { num: 10, disp: '10', suf: '', lbl: 'Bộ, ngành Trung ương' }
         ];
         var figs = '<div class="bs-figs">' + STATS.map(function (x) {
           return '<div class="bs-fig"><span class="bs-fig-v"><b class="count-num" data-to="' + x.num + '" data-disp="' + x.disp + '">' + x.disp + '</b>' + esc(x.suf) + '</span>' +
